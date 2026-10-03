@@ -1,0 +1,32 @@
+---
+description: Laravel 13, Livewire 4, Flux and Filament 5 conventions for roles, security and structure
+globs: app/**/*.php,routes/**/*.php,resources/views/**/*.blade.php,database/**/*.php,tests/**/*.php
+alwaysApply: false
+---
+
+# Laravel Conventions
+
+## Roles and access
+- Roles live in `App\Enums\UserRole` (`admin`, `customer`). Check them with `$user->isAdmin()` /
+  `$user->hasRole(...)`, never by comparing raw strings.
+- `role` is NOT mass assignable. Set it only with `forceFill(['role' => ...])` in trusted code
+  (admin panel pages, `app:create-admin`). Never add it to `#[Fillable]`.
+- Customer pages: put routes in the `['auth', 'verified', 'role:customer']` group in `routes/web.php`.
+- Admin features: build them as Filament resources/pages in `app/Filament` (panel at `/admin`,
+  restricted by `User::canAccessPanel`). Don't build a second admin area with Blade routes.
+- Authorize models with policies in `app/Policies`; Filament uses them automatically.
+
+## Code
+- Validate every input (Form Requests, Livewire rules, or Filament field rules).
+- Eloquent only; eager-load relations shown in lists to avoid N+1 queries.
+- Put `__()` around user-facing text.
+- Tests: PHPUnit classes in `tests/Feature`, `RefreshDatabase`, factories (`User::factory()->admin()`).
+
+```php
+// ❌ BAD: privilege escalation risk, silently ignored by Filament
+User::create([...$data, 'role' => 'admin']);
+
+// ✅ GOOD
+$user = new User($data);
+$user->forceFill(['role' => UserRole::Admin])->save();
+```

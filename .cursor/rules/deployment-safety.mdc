@@ -1,0 +1,35 @@
+---
+description: Every change must stay deployable to Babal.Host cPanel shared hosting (PHP 8.3, MySQL) and pass all checks
+alwaysApply: true
+---
+
+# Deployment Safety (Babal.Host cPanel, PHP 8.3, MySQL)
+
+Production is cPanel shared hosting: PHP 8.3, MySQL, no root, no long-running processes,
+no Node.js on the server. Every change must keep that true.
+
+## Before calling any task done
+- Run `composer check` and make it pass (Pint, PHPStan level 7, tests on SQLite AND MySQL, `npm run build`).
+- Never "fix" PHPStan with `@phpstan-ignore`, baselines, or casts; fix the real type.
+- Add/update a feature test for every new route, Livewire component, Filament resource, policy, or command.
+
+## Hard rules
+- PHP: code must run on PHP 8.3. Composer is pinned via `config.platform.php = 8.3.0`; never remove it.
+  No PHP 8.4+ syntax (property hooks, asymmetric visibility, `new` without parentheses chaining).
+- Packages: only add packages that are pure PHP and need no server daemons/extensions beyond
+  intl, zip, pdo_mysql, mbstring, gd, bcmath. Dev-only tools go in `require-dev`, and app code must never use them.
+- Database: every schema change is a new migration with a working `down()`. Never edit a migration
+  that may have run in production. Use Laravel schema builder only (no raw MySQL-only SQL),
+  so tests pass on both SQLite and MySQL.
+- Queues/cron: production uses `QUEUE_CONNECTION=sync`. Never require `queue:work`, Horizon, Reverb, or websockets.
+  Scheduled tasks rely on a single cPanel cron running `schedule:run`.
+- Config: read env vars only inside `config/*.php`, never `env()` in app code (breaks after `config:cache`).
+  Every new env var goes in `.env.example` AND `.env.production.example`.
+- Files: ASCII-only file names (no emoji, e.g. Livewire `⚡` prefix); they break FTP/zip uploads.
+- Assets: compiled by Vite locally/CI into `public/build`; the server never runs npm.
+- Uploads: store on the `public` disk via `Storage`, never write into `public/` directly.
+- Never commit `.env`, secrets, `vendor/`, `node_modules/`, or `public/build`.
+
+## Deploying
+1. Commit, then `composer deploy:package` (re-runs all checks, builds `build/*.zip`).
+2. Follow `DEPLOYMENT.md`: upload, extract, `bash scripts/post-deploy.sh`.
