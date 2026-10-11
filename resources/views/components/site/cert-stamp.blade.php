@@ -10,7 +10,6 @@
     $company = mb_strtoupper($site->string('company_name'));
 @endphp
 
-{{-- Our own rubber-stamp mark. Never draw the ISO or IAF logos here: those marks are trademarks we may not use. --}}
 <svg {{ $attributes->class(['size-28' => ! $attributes->has('class')]) }} viewBox="0 0 200 200" role="img" aria-label="{{ __(':company: :standard certified, :place', ['company' => $site->string('company_name'), 'standard' => $standard, 'place' => $place]) }}">
     <defs>
         <path id="{{ $id }}-top" d="M26,100 A74,74 0 0,1 174,100" />

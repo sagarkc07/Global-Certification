@@ -10,7 +10,6 @@
 
             <div class="mt-5 rounded-2xl bg-paper p-4 sm:mt-7 sm:p-6 lg:p-7">
                 <div class="fade-stack">
-                    {{-- Every slide has the same layout whatever is filled in; quotes are shown on the About us page. --}}
                     @foreach ($experts as $expert)
                         <figure
                             data-slide

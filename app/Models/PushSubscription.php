@@ -13,9 +13,6 @@ use Illuminate\Support\Str;
 use Minishlink\WebPush\Subscription;
 
 /**
- * One device (phone, tablet or browser) that gets a notification for every new request.
- * The endpoint is a secret address at Apple's, Google's or Mozilla's push service.
- *
  * @property int $id
  * @property int $user_id
  * @property string $endpoint
@@ -55,9 +52,6 @@ class PushSubscription extends Model
         return hash('sha256', $endpoint);
     }
 
-    /**
-     * Only https addresses at the push services in config/webpush.php, without a custom port or login.
-     */
     public static function isAllowedEndpoint(string $endpoint): bool
     {
         $parts = parse_url($endpoint);

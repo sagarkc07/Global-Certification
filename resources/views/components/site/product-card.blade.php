@@ -1,6 +1,5 @@
 @props(['product', 'headingLevel' => 'h3'])
 
-{{-- Compact enough to sit two per row on a phone. --}}
 <article {{ $attributes->merge(['class' => 'card card-hover group relative flex flex-col overflow-hidden']) }} data-reveal>
     <div class="relative aspect-[4/3] overflow-hidden bg-paper">
         @if ($product->imageUrl())

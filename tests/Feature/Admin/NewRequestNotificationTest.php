@@ -23,7 +23,6 @@ class NewRequestNotificationTest extends TestCase
         parent::setUp();
 
         $this->withoutVite();
-        // A database queue with no worker running: notifications must still arrive straight away.
         config(['mail.default' => 'array', 'queue.default' => 'database', 'site.notification_email' => 'office@example.com']);
     }
 

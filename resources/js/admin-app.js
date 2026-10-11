@@ -1,7 +1,3 @@
-/*
- * Admin app: registers the service worker that shows phone notifications, keeps the
- * number on the app icon in step with new requests, and drives the "Phone notifications" page.
- */
 
 const workerMeta = document.querySelector('meta[name="admin-app-worker"]');
 
@@ -57,9 +53,6 @@ async function readyWorker() {
     return navigator.serviceWorker.ready;
 }
 
-/**
- * The browser's subscription for this device, made again if the site's keys have changed.
- */
 async function currentSubscription(registration, applicationServerKey) {
     const subscription = await registration.pushManager.getSubscription();
 
@@ -76,7 +69,6 @@ function phoneNotifications({ publicKey }) {
     const applicationServerKey = keyToBytes(publicKey);
 
     return {
-        // checking | install | unsupported | denied | off | on
         state: 'checking',
         busy: false,
         error: '',
@@ -100,7 +92,6 @@ function phoneNotifications({ publicKey }) {
                     : null;
 
                 if (subscription) {
-                    // Saved again in case this device was removed from the list on another device.
                     await this.$wire.saveSubscription(subscription.toJSON(), true);
                 }
 
@@ -115,7 +106,6 @@ function phoneNotifications({ publicKey }) {
             this.error = '';
 
             try {
-                // Asked first, straight from the tap: iPhone only shows the question for a direct tap.
                 const permission = await Notification.requestPermission();
 
                 if (permission !== 'granted') {

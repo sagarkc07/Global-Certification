@@ -6,10 +6,6 @@ use Illuminate\Bus\Queueable;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
-/**
- * Tells the account owner their password was changed by answering the security question,
- * so a change they didn't make is noticed straight away.
- */
 class PasswordChangedWithSecurityQuestion extends Notification
 {
     use Queueable;

@@ -1,4 +1,3 @@
-{{-- $items: label => absolute URL, starting after "Home". --}}
 @props(['items' => []])
 
 @php

@@ -9,9 +9,6 @@ return new class extends Migration
 
     private const ENGLISH = 'ISO 9001 for your business';
 
-    /**
-     * The website is English-only outside the festival greeting. A title staff changed is left alone.
-     */
     public function up(): void
     {
         DB::table('hero_slides')->where('title', self::NEPALI)->update(['title' => self::ENGLISH]);

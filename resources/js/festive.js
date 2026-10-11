@@ -1,8 +1,7 @@
-// Festival greeting with confetti (or petals, or colour powder) and fireworks on a single canvas. No libraries.
 
-const SHOW_FOR = 10000; // the greeting closes by itself after this
-const SPAWN_FOR = 7500; // new confetti and fireworks taper off and stop after this
-const FADE_FROM = 9500; // anything still on screen fades out from here
+const SHOW_FOR = 10000;
+const SPAWN_FOR = 7500;
+const FADE_FROM = 9500;
 const FADE_OVER = 1200;
 
 const rand = (min, max) => min + Math.random() * (max - min);
@@ -41,7 +40,6 @@ export default function festive(root) {
             event.preventDefault();
             close();
         } else if (event.key === 'Tab' && focusable.length > 0) {
-            // Keep keyboard focus on the greeting while it is open.
             const index = focusable.indexOf(document.activeElement);
             const next = event.shiftKey ? index - 1 : index + 1;
 
@@ -68,7 +66,6 @@ export default function festive(root) {
     }
 
     function open() {
-        // Never cover a form dialog that opened on load (e.g. one showing errors).
         if (document.querySelector('dialog[open]')) {
             return;
         }
@@ -79,7 +76,6 @@ export default function festive(root) {
 
         previousFocus = document.activeElement;
         root.hidden = false;
-        // Two frames so the browser paints the hidden state before the fade-in starts.
         requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('is-open')));
         hint?.focus({ preventScroll: true });
         document.addEventListener('keydown', onKey, true);
@@ -91,14 +87,11 @@ export default function festive(root) {
     }
 
     stage.addEventListener('click', (event) => {
-        // The text link navigates as normal; any other click or tap closes the greeting.
         if (!event.target.closest('[data-festive-link]')) {
             close();
         }
     });
 
-    // The card title uses a display font that is only downloaded for the greeting; wait for it
-    // briefly so the title does not open in a fallback font.
     const title = root.querySelector('.festive-title');
     const titleFont = () => {
         if (!title || !document.fonts) {
@@ -110,7 +103,6 @@ export default function festive(root) {
         return Promise.race([loading, new Promise((resolve) => setTimeout(resolve, 1500))]);
     };
 
-    // Wait for the page to finish loading (and to be on screen) so the greeting never slows it down.
     const start = () => {
         if (document.hidden) {
             document.addEventListener('visibilitychange', start, { once: true });
@@ -161,7 +153,6 @@ function startEffects(root, colors, particles) {
     const sparks = [];
     const flashes = [];
 
-    // Petals are bigger and drift down slowly; colour powder is fine, soft and slower still.
     const addConfetti = (y) => {
         const size = particles === 'petals' ? rand(9, 15) : particles === 'powder' ? rand(3, 9) : rand(6, 11);
         const shape = particles === 'confetti' ? (Math.random() < 0.18 ? 'round' : 'rect') : particles === 'petals' ? 'petal' : 'powder';
@@ -211,7 +202,6 @@ function startEffects(root, colors, particles) {
         }
     };
 
-    // An opening shower, already partly on screen, so the effect starts straight away.
     for (let i = 0; i < maxConfetti * 0.5; i++) {
         addConfetti(rand(-height * 0.6, height * 0.15));
     }
@@ -246,7 +236,6 @@ function startEffects(root, colors, particles) {
         ctx.setTransform(1, 0, 0, 1, 0, 0);
         ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-        // Confetti: drifting, spinning and flipping as it falls.
         ctx.globalCompositeOperation = 'source-over';
 
         for (let i = confetti.length - 1; i >= 0; i--) {
@@ -292,7 +281,6 @@ function startEffects(root, colors, particles) {
             }
         }
 
-        // Fireworks: sparks slow down, fall and fade, drawn as short glowing streaks.
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         ctx.globalCompositeOperation = 'lighter';
         ctx.lineCap = 'round';

@@ -68,6 +68,3 @@ select:focus[data-flux-control] {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, Roboto, 'Helvetica Neue', Arial, sans-serif;
 }
 
-/* \[:where(&)\]:size-4 {
-    @apply size-4;
-} */

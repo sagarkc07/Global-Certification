@@ -36,18 +36,12 @@ use Illuminate\View\View as ViewInstance;
 
 class AppServiceProvider extends ServiceProvider
 {
-    /**
-     * Register any application services.
-     */
     public function register(): void
     {
         $this->app->singleton(SiteSettings::class);
         $this->app->singleton(AdminPush::class, fn (): AdminPush => new AdminPush);
     }
 
-    /**
-     * Bootstrap any application services.
-     */
     public function boot(): void
     {
         $this->configureDefaults();
@@ -56,14 +50,10 @@ class AppServiceProvider extends ServiceProvider
         $this->configurePolicies();
     }
 
-    /**
-     * Configure default behaviors for production-ready applications.
-     */
     protected function configureDefaults(): void
     {
         Date::use(CarbonImmutable::class);
 
-        // Link uploads through the host the visitor actually used (e.g. a phone on the office Wi-Fi), not only APP_URL.
         config(['filesystems.disks.public.url' => asset('storage')]);
 
         if (app()->isProduction()) {
@@ -85,9 +75,6 @@ class AppServiceProvider extends ServiceProvider
         );
     }
 
-    /**
-     * Public forms: 5 submissions per minute and 30 per day per visitor.
-     */
     protected function configureRateLimiting(): void
     {
         RateLimiter::for('public-forms', fn (Request $request): array => [
@@ -100,7 +87,6 @@ class AppServiceProvider extends ServiceProvider
     {
         View::share('site', $this->app->make(SiteSettings::class));
 
-        // Nav and footer share the same two small queries, run once per request.
         View::composer(['components.site.nav', 'components.site.footer'], function (ViewInstance $view): void {
             $view->with('menuStandards', once(fn () => IsoStandard::query()->visible()->limit(8)->get(['id', 'code', 'slug', 'name', 'color'])));
             $view->with('menuCategories', once(fn () => ProductCategory::query()
@@ -111,7 +97,6 @@ class AppServiceProvider extends ServiceProvider
                 ->values()));
         });
 
-        // Staff can preview any greeting (even a switched-off or future one) with ?preview_greeting={id}.
         View::composer('components.site.festival-greeting', function (ViewInstance $view): void {
             $previewId = request()->integer('preview_greeting');
             $preview = $previewId > 0 && Gate::allows('update', FestivalGreeting::class)

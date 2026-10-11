@@ -5,7 +5,6 @@
     $showsName = $client->showsName();
 @endphp
 
-{{-- Always presentable: logo, logo + name, or a monogram + name when no logo is uploaded. --}}
 <div {{ $attributes->class([
     'flex min-h-16 items-center gap-3 rounded-xl bg-white px-3.5 py-2 ring-1 ring-black/[0.07] sm:px-4',
     'justify-center' => ! $showsName,

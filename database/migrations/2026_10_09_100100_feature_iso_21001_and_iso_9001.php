@@ -10,7 +10,6 @@ return new class extends Migration
 
     private const FEATURED = ['iso-21001', 'iso-9001'];
 
-    /** Position of each seeded standard: [before, after] ISO 21001 and ISO 9001 were moved to the front. */
     private const ORDER = [
         'iso-9001' => [1, 2],
         'iso-14001' => [2, 3],
@@ -25,10 +24,6 @@ return new class extends Migration
 
     private const NEW_SUBTITLE = 'ISO 21001 for schools and colleges, ISO 9001 for every organisation, and ISO 14001, 45001, 27001 and 22000 audits, with a fixed fee and one contact person.';
 
-    /**
-     * Adds ISO 21001 to a site that already has its starter content, puts ISO 21001 and ISO 9001
-     * first and opens the slider with an ISO 21001 slide. New sites get all of this from the seeder.
-     */
     public function up(): void
     {
         if (DB::table('iso_standards')->exists()) {
@@ -48,7 +43,6 @@ return new class extends Migration
             Storage::disk('public')->delete(self::SLIDE_IMAGE);
         }
 
-        // Requests made for ISO 21001 keep their link, so the standard is only hidden when it is in use.
         $standard = DB::table('iso_standards')->where('slug', self::SLUG);
 
         if (DB::table('iso_requests')->whereIn('iso_standard_id', (clone $standard)->select('id'))->exists()) {

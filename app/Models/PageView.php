@@ -9,9 +9,6 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Carbon;
 
 /**
- * One public page view. `visitor` is a keyed hash of IP + browser + day: it counts unique
- * visitors per day but can't be turned back into an IP address or followed across days.
- *
  * @property int $id
  * @property string $viewed_on Y-m-d, kept as a plain string so day comparisons behave the same on MySQL and SQLite
  * @property string $path

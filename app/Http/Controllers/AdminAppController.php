@@ -5,10 +5,6 @@ namespace App\Http\Controllers;
 use App\Support\SiteSettings;
 use Illuminate\Http\JsonResponse;
 
-/**
- * Lets admins add the admin panel to a phone's home screen as an app ("GC Admin"),
- * which is required on iPhone before it can show notifications.
- */
 class AdminAppController extends Controller
 {
     public const SHORT_NAME = 'GC Admin';
@@ -28,7 +24,6 @@ class AdminAppController extends Controller
             'short_name' => self::SHORT_NAME,
             'description' => 'New requests, products and website content.',
             'start_url' => url('admin'),
-            // The whole site, so signing in again (on /login) stays inside the app.
             'scope' => url('/').'/',
             'display' => 'standalone',
             'background_color' => '#ffffff',

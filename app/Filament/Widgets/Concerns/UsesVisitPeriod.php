@@ -5,9 +5,6 @@ namespace App\Filament\Widgets\Concerns;
 use App\Support\VisitStats;
 use Filament\Widgets\Concerns\InteractsWithPageFilters;
 
-/**
- * Reads the period picked on the "Website visits" page; elsewhere it shows the last 30 days.
- */
 trait UsesVisitPeriod
 {
     use InteractsWithPageFilters;

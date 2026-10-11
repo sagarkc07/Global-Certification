@@ -1,5 +1,4 @@
 @props([
-    // Form field name => label, in the order they are listed.
     'fields' => [],
     'note' => __('We will use these to reply to you. Please make sure your email and phone number are correct.'),
     'sendLabel' => __('Yes, send'),
@@ -13,7 +12,6 @@
     ];
 @endphp
 
-{{-- Without JavaScript the form submits directly and this stays hidden. --}}
 <dialog class="sheet" data-confirm-dialog data-empty-text="{{ __('Not given') }}" aria-labelledby="{{ $id }}-title" aria-describedby="{{ $id }}-note">
     <div class="rounded-t-2xl bg-white shadow-menu sm:rounded-2xl">
         <div class="flex items-start gap-3 px-4 pt-5 pb-3 sm:px-6">

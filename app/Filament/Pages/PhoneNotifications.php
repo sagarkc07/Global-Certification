@@ -14,13 +14,8 @@ use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 use UnitEnum;
 
-/**
- * Each admin switches phone notifications on per device. The browser part (asking for
- * permission and subscribing) is in resources/js/admin-app.js.
- */
 class PhoneNotifications extends Page
 {
-    /** Base64url, as browsers send the subscription keys. */
     private const KEY_PATTERN = '/^[A-Za-z0-9_-]+={0,2}$/';
 
     protected static ?string $slug = 'phone-notifications';
@@ -78,7 +73,6 @@ class PhoneNotifications extends Page
         /** @var array{endpoint: string, keys: array{p256dh: string, auth: string}} $data */
         $data = $validator->validated();
 
-        // The same phone may have been set up by another admin before; it now belongs to whoever is signed in.
         $device = PushSubscription::query()->firstOrNew(['endpoint_hash' => PushSubscription::hashEndpoint($data['endpoint'])]);
         $device->fill([
             'endpoint' => $data['endpoint'],
@@ -142,9 +136,6 @@ class PhoneNotifications extends Page
         return $user;
     }
 
-    /**
-     * A readable name for the list of devices, e.g. "iPhone · Safari".
-     */
     private function deviceName(): string
     {
         $agent = request()->userAgent() ?? '';

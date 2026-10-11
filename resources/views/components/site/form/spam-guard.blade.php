@@ -1,4 +1,3 @@
-{{-- Invisible to people; bots that fill every field or submit instantly are rejected (see PublicFormRequest). --}}
 <div class="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
     <label for="field-company_website">{{ __('Leave this field empty') }}</label>
     <input type="text" id="field-company_website" name="company_website" value="" tabindex="-1" autocomplete="off">

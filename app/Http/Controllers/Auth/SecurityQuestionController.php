@@ -17,26 +17,18 @@ use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 use Throwable;
 
-/**
- * "Forgot password" without email: the user names their account, answers its security question
- * and chooses a new password. Unknown accounts get the default question and every answer fails,
- * so the form can't be used to find out which accounts exist.
- */
 class SecurityQuestionController extends Controller
 {
     use PasswordValidationRules;
 
     private const SESSION_KEY = 'security_question.login';
 
-    /** Wrong answers allowed per account before it is locked for DECAY_SECONDS. */
     private const MAX_ATTEMPTS = 5;
 
     private const DECAY_SECONDS = 15 * 60;
 
-    /** Wrong answers allowed from one network address (across all accounts) in DECAY_SECONDS. */
     private const MAX_ATTEMPTS_PER_IP = 10;
 
-    /** bcrypt hash of a random value, checked when there is no real answer to compare against. */
     private const DUMMY_HASH = '$2y$12$5bg55fTIfKkS.0HtZ6G/g.UeBzJF/HLX9whdwdwTwdaptihCAyd0q';
 
     public function show(Request $request): View
@@ -78,7 +70,6 @@ class SecurityQuestionController extends Controller
 
         $user = User::findForLogin($login);
 
-        // Keyed by account, so naming it by username and by email doesn't give two sets of attempts.
         $throttleKeys = [
             'security-question|'.($user?->getKey() ?? 'unknown:'.$login) => self::MAX_ATTEMPTS,
             'security-question-ip|'.$request->ip() => self::MAX_ATTEMPTS_PER_IP,
@@ -97,7 +88,6 @@ class SecurityQuestionController extends Controller
         $answer = $request->string('answer')->toString();
 
         if ($user === null || ! $user->hasSecurityQuestion()) {
-            // Same work as a real check, so the response time doesn't reveal which accounts exist.
             Hash::check($answer, self::DUMMY_HASH);
         }
 

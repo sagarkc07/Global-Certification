@@ -6,11 +6,6 @@ use App\Support\NepaliDate;
 use Carbon\CarbonInterface;
 use Filament\Support\Contracts\HasLabel;
 
-/**
- * Festival greeting themes. Each one has its own illustrated card
- * (resources/views/components/site/festive/scenes), colours and suggested Nepali wording,
- * which the admin form fills in when staff pick a theme.
- */
 enum FestivalTheme: string implements HasLabel
 {
     case Dashain = 'dashain';
@@ -35,8 +30,6 @@ enum FestivalTheme: string implements HasLabel
     }
 
     /**
-     * Confetti and firework colours.
-     *
      * @return list<string>
      */
     public function colors(): array
@@ -52,9 +45,6 @@ enum FestivalTheme: string implements HasLabel
         };
     }
 
-    /**
-     * What falls over the page (resources/js/festive.js): paper confetti, flower petals or colour powder.
-     */
     public function particles(): string
     {
         return match ($this) {
@@ -64,9 +54,6 @@ enum FestivalTheme: string implements HasLabel
         };
     }
 
-    /**
-     * Colour of the link under the card.
-     */
     public function accent(): string
     {
         return match ($this) {
@@ -81,8 +68,6 @@ enum FestivalTheme: string implements HasLabel
     }
 
     /**
-     * Nepali wording for a greeting that starts showing on $startsOn, with the year where it belongs.
-     *
      * @return array{greeting_ne: string, message: string}
      */
     public function suggestedText(CarbonInterface $startsOn): array
@@ -99,7 +84,6 @@ enum FestivalTheme: string implements HasLabel
                 'message' => 'दीपावलीको पावन अवसरमा हार्दिक मंगलमय शुभकामना',
             ],
             self::NepaliNewYear => [
-                // Shown from a day or two before 1 Baisakh, so name the year that is about to start.
                 'greeting_ne' => 'नयाँ वर्ष '.NepaliDate::digits(NepaliDate::year($startsOn->copy()->addWeek())).' को शुभकामना',
                 'message' => 'नयाँ वर्षले सबैमा सुख, शान्ति र समृद्धि ल्याओस्',
             ],

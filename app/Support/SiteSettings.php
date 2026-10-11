@@ -7,10 +7,6 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Schema;
 use Throwable;
 
-/**
- * Editable site content (hero text, contact details, statistics…).
- * Values saved in the `settings` table override the defaults in config/site.php.
- */
 class SiteSettings
 {
     private const CACHE_KEY = 'site-settings';
@@ -22,7 +18,6 @@ class SiteSettings
     {
         $overrides = $this->overrides();
 
-        // A saved empty string is deliberate (e.g. staff removed the mobile number), so it wins over the default.
         if (array_key_exists($key, $overrides) && $overrides[$key] !== null) {
             return $overrides[$key];
         }
@@ -47,10 +42,6 @@ class SiteSettings
         return is_array($value) ? array_values(array_filter($value, 'is_array')) : [];
     }
 
-    /**
-     * WhatsApp chat link for the number set under Contact details, or null when none is set.
-     * Local Nepali mobiles (98XXXXXXXX) get the 977 country code WhatsApp needs.
-     */
     public function whatsappUrl(?string $message = null): ?string
     {
         $digits = (string) preg_replace('/\D/', '', $this->string('whatsapp_number'));
@@ -97,7 +88,6 @@ class SiteSettings
             if (! is_array($values)) {
                 $values = [];
 
-                // Only cache once the table exists, so a pre-migration request can't pin an empty result.
                 if (Schema::hasTable('settings')) {
                     $values = Setting::query()->pluck('value', 'key')->all();
                     Cache::forever(self::CACHE_KEY, $values);

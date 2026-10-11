@@ -5,9 +5,6 @@ namespace App\Filament\Widgets;
 use App\Filament\Widgets\Concerns\UsesVisitPeriod;
 use Filament\Widgets\Widget;
 
-/**
- * A ranked list with proportional bars, e.g. most viewed pages.
- */
 abstract class RankedListWidget extends Widget
 {
     use UsesVisitPeriod;

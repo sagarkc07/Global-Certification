@@ -8,9 +8,6 @@ use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Str;
 
-/**
- * Read-only figures for the "Website visits" report, for the last N days (today included, Nepal time).
- */
 final class VisitStats
 {
     public const PERIODS = [7 => 'Last 7 days', 30 => 'Last 30 days', 90 => 'Last 90 days', 365 => 'Last 12 months'];
@@ -41,8 +38,6 @@ final class VisitStats
     }
 
     /**
-     * Same figures for the equally long period just before, for the trend arrows.
-     *
      * @return array{views: int, visitors: int}
      */
     public function previousTotals(): array
@@ -59,8 +54,6 @@ final class VisitStats
     }
 
     /**
-     * One entry per day, including days without visits.
-     *
      * @return array<string, array{views: int, visitors: int}>
      */
     public function daily(): array
@@ -104,8 +97,6 @@ final class VisitStats
     }
 
     /**
-     * Product pages ranked by views, with product names instead of web addresses.
-     *
      * @return array<int, array{label: string, value: int, url: string}>
      */
     public function topProducts(int $limit = 6): array

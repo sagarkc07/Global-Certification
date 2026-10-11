@@ -1,8 +1,3 @@
-/*
- * Service worker for the admin app (registered on /admin pages only).
- * It only shows phone notifications for new requests: nothing is cached, so the
- * admin panel and website always load fresh from the server.
- */
 
 self.addEventListener('install', () => self.skipWaiting());
 
@@ -39,7 +34,6 @@ self.addEventListener('notificationclick', (event) => {
 
     const url = new URL(event.notification.data?.url || '/admin', self.location.origin);
 
-    // Only ever open pages of this website.
     if (url.origin !== self.location.origin) {
         return;
     }
@@ -54,7 +48,6 @@ self.addEventListener('notificationclick', (event) => {
 
                 return;
             } catch {
-                // Not controlled by this worker (e.g. a public page): open a new window instead.
             }
         }
 

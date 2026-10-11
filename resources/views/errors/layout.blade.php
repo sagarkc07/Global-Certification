@@ -1,4 +1,3 @@
-{{-- Self-contained on purpose (inline CSS, no database, no Vite): it must still render when the database is down or during maintenance. --}}
 @php($company = config('site.defaults.company_name', config('app.name')))
 <!DOCTYPE html>
 <html lang="en">

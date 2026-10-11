@@ -1,4 +1,3 @@
-// Public website interactions. Vanilla JS, no dependencies. Every feature degrades to plain HTML.
 
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -22,7 +21,6 @@ function initReveal() {
 
     const elements = document.querySelectorAll('[data-reveal]');
 
-    // Reveals only run on large screens (see site.css); phones show content immediately.
     if (prefersReducedMotion || !isDesktop() || !('IntersectionObserver' in window)) {
         elements.forEach((el) => el.classList.add('is-visible'));
         return;
@@ -118,7 +116,6 @@ function initDropdowns() {
         const trigger = dropdown.querySelector('[data-dropdown-trigger]');
 
         trigger?.addEventListener('click', (event) => {
-            // With a mouse the panel opens on hover, so a click on a link trigger navigates.
             if (trigger.matches('a[href]') && window.matchMedia('(hover: hover)').matches) {
                 return;
             }
@@ -308,11 +305,9 @@ function initDialogs() {
         dialog.querySelectorAll('[data-dialog-close]').forEach((button) => button.addEventListener('click', () => dialog.close()));
     });
 
-    // Re-open a dialog after a failed submission so the visitor sees the errors.
     document.querySelector('dialog[data-open-on-load]')?.showModal?.();
 }
 
-// The festival effects are a separate file, downloaded only while a greeting is live.
 function initFestiveGreeting() {
     const root = document.querySelector('[data-festive]');
 
@@ -345,9 +340,6 @@ function initScrollers() {
     });
 }
 
-// Before a request is sent, show the visitor what they typed (mainly email and phone) so a typo
-// doesn't leave us unable to reply. Incomplete forms skip this and go to the server, which
-// returns the usual messages next to each field.
 function initConfirmDetails() {
     document.querySelectorAll('form[data-confirm-details]').forEach((form) => {
         const dialog = form.querySelector('dialog[data-confirm-dialog]');
@@ -364,7 +356,6 @@ function initConfirmDetails() {
                 return;
             }
 
-            // Registered before the submit-once handler, so the button isn't disabled while confirming.
             event.preventDefault();
             event.stopImmediatePropagation();
             submitter = event.submitter;
@@ -412,15 +403,12 @@ function initForms() {
         });
     });
 
-    // Back/Forward can restore this page exactly as it was left: a sent form would show a disabled
-    // "Sending…" button, and its one-time token is already used. Load a fresh copy instead.
     window.addEventListener('pageshow', (event) => {
         if (event.persisted && document.querySelector('form[data-submitted]')) {
             window.location.reload();
         }
     });
 
-    // Scroll to the first field with an error after a failed submission.
     const firstError = document.querySelector('[aria-invalid="true"]');
     if (firstError && !firstError.closest('dialog')) {
         firstError.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'center' });
@@ -428,8 +416,6 @@ function initForms() {
     }
 }
 
-// Product filters work as a plain GET form. On desktop they apply as soon as an option changes;
-// on phones the visitor picks several options in the sheet and taps "Show results" once.
 function initAutoSubmit() {
     document.querySelectorAll('form[data-auto-submit]').forEach((form) => {
         form.addEventListener('change', (event) => {
@@ -439,14 +425,12 @@ function initAutoSubmit() {
         });
     });
 
-    // Controls placed outside their form (via the form="" attribute) don't bubble to it.
     document.querySelectorAll('[data-submit-on-change]').forEach((control) => {
         control.addEventListener('change', () => control.form?.requestSubmit());
     });
 
     document.querySelectorAll('[data-submit-fallback]').forEach((el) => el.classList.add('sr-only'));
 
-    // A page restored by Back keeps options ticked just before leaving; show the ones its results match.
     window.addEventListener('pageshow', (event) => {
         if (event.persisted) {
             document.querySelectorAll('form[data-auto-submit]').forEach((form) => form.reset());
@@ -472,8 +456,6 @@ function initGallery() {
     });
 }
 
-// Gallery strip: repeats the photos so it loops endlessly, drifts slowly, and tilts each card
-// by its distance from the centre (edges lean in and grow, like looking around a curved wall).
 function initGallery3d() {
     document.querySelectorAll('[data-gallery3d]').forEach((gallery) => {
         const track = gallery.querySelector('[data-gallery3d-track]');

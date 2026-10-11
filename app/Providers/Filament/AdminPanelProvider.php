@@ -28,19 +28,11 @@ use Illuminate\View\Middleware\ShareErrorsFromSession;
 
 class AdminPanelProvider extends PanelProvider
 {
-    /**
-     * Hand-tuned blue palette: Filament only gives buttons solid colour with white text when
-     * shades 500-600 meet WCAG AA against white, which Color::hex('#0071e3') falls short of.
-     */
     private const PRIMARY = [
         50 => '#f0f6ff', 100 => '#e0edff', 200 => '#c2dcff', 300 => '#94c2ff', 400 => '#4f9cf9',
         500 => '#0077ed', 600 => '#0071e3', 700 => '#0062c4', 800 => '#00519f', 900 => '#003f7d', 950 => '#00264d',
     ];
 
-    /**
-     * No ->login() here: admins sign in through the main Fortify login page,
-     * and guests hitting /admin are redirected to route('login').
-     */
     public function panel(Panel $panel): Panel
     {
         return $panel
@@ -56,7 +48,6 @@ class AdminPanelProvider extends PanelProvider
                 'gray' => Color::Zinc,
                 'info' => Color::Sky,
             ])
-            // The system font stack is set in the theme; nothing is downloaded from font CDNs.
             ->font('system-ui', provider: LocalFontProvider::class)
             ->viteTheme('resources/css/filament/admin/theme.css')
             ->defaultThemeMode(ThemeMode::Light)

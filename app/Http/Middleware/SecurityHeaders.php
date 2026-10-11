@@ -6,10 +6,6 @@ use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
-/**
- * Browser security headers for every page. Set here rather than in the web server config,
- * because shared hosting may not have mod_headers enabled.
- */
 class SecurityHeaders
 {
     public function handle(Request $request, Closure $next): Response

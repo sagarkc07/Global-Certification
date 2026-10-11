@@ -9,17 +9,8 @@ use Filament\Forms\Components\Toggle;
 use Illuminate\Support\Str;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 
-/**
- * Form fields shared by the website content resources.
- */
 final class WebsiteFields
 {
-    /**
-     * Raster images only: SVG uploads can carry scripts and are refused.
-     *
-     * The website always shows images in fixed frames, so any size or shape fits. Oversized photos are
-     * scaled down in the browser before upload; $frame (e.g. "4:3") adds an optional crop tool in that shape.
-     */
     public static function image(string $name, string $directory, string $label, ?string $help = null, ?string $frame = null): FileUpload
     {
         $field = FileUpload::make($name)
@@ -29,7 +20,6 @@ final class WebsiteFields
             ->directory($directory)
             ->visibility('public')
             ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])
-            // Named after the detected content, never the uploaded name, so a file can't be served as e.g. .html.
             ->getUploadedFileNameForStorageUsing(fn (TemporaryUploadedFile $file): string => Str::ulid().'.'.match ($file->getMimeType()) {
                 'image/png' => 'png',
                 'image/webp' => 'webp',
@@ -49,9 +39,6 @@ final class WebsiteFields
         return $field;
     }
 
-    /**
-     * Several photos for one record, dragged into display order.
-     */
     public static function images(string $name, string $directory, string $label, int $max, ?string $help = null): FileUpload
     {
         return self::image($name, $directory, $label, $help)

@@ -12,8 +12,6 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 /**
- * A festival greeting shown full screen, with confetti and fireworks, once per visitor session.
- *
  * @property int $id
  * @property string $name
  * @property FestivalTheme $theme
@@ -50,8 +48,6 @@ class FestivalGreeting extends Model
     }
 
     /**
-     * Switched on and inside its dates right now. When dates overlap, the most recently started greeting wins.
-     *
      * @param  Builder<static>  $query
      */
     public function scopeLive(Builder $query): void
@@ -79,9 +75,6 @@ class FestivalGreeting extends Model
     }
 
     /**
-     * The Nepali greeting as the card's title: with three or more words, the last word
-     * ("शुभकामना") gets a line of its own in the second colour.
-     *
      * @return array{0: string, 1: string|null}
      */
     public function titleLines(): array
@@ -97,17 +90,11 @@ class FestivalGreeting extends Model
         return [implode(' ', $words), $last];
     }
 
-    /**
-     * Where the text link goes: the admin's link, or the ISO certification request page.
-     */
     public function linkUrl(): string
     {
         return SafeUrl::sanitize($this->link_url) ?? route('iso-requests.create');
     }
 
-    /**
-     * Changes whenever the greeting is edited, so an updated greeting is shown again in the same session.
-     */
     public function sessionKey(): string
     {
         return 'festive-'.$this->id.'-'.($this->updated_at->timestamp ?? 0);

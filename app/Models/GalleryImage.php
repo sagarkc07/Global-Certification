@@ -13,8 +13,6 @@ use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Storage;
 
 /**
- * A photo in the gallery carousel on the home and Clients pages.
- *
  * @property int $id
  * @property string $title
  * @property string $image_path
@@ -46,9 +44,6 @@ class GalleryImage extends Model
     }
 
     /**
-     * Width and height of the photo, so the carousel shows it uncropped and reserves its space
-     * before it loads. Falls back to 4:3 when the file is missing or not a readable image.
-     *
      * @return array{int, int}
      */
     public function dimensions(): array
@@ -58,7 +53,7 @@ class GalleryImage extends Model
         try {
             $size = $this->image_path !== '' && $disk->exists($this->image_path) ? getimagesize($disk->path($this->image_path)) : false;
         } catch (ErrorException) {
-            $size = false; // a truncated upload must not take the page down
+            $size = false;
         }
 
         return $size !== false && $size[0] > 0 && $size[1] > 0 ? [$size[0], $size[1]] : [800, 600];

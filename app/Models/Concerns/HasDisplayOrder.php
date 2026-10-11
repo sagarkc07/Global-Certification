@@ -5,10 +5,6 @@ namespace App\Models\Concerns;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
-/**
- * For content models with `is_active` and `sort_order` columns.
- * Records created without a position are appended to the end of the list.
- */
 trait HasDisplayOrder
 {
     public static function bootHasDisplayOrder(): void

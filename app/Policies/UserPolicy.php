@@ -26,9 +26,6 @@ class UserPolicy
         return $user->isAdmin();
     }
 
-    /**
-     * Admins cannot delete themselves, which also guarantees at least one admin remains.
-     */
     public function delete(User $user, User $model): bool
     {
         return $user->isAdmin() && ! $user->is($model);
@@ -39,9 +36,6 @@ class UserPolicy
         return $user->isAdmin();
     }
 
-    /**
-     * Admins cannot demote themselves and lock everyone out of the panel.
-     */
     public function changeRole(User $user, User $model): bool
     {
         return $user->isAdmin() && ! $user->is($model);

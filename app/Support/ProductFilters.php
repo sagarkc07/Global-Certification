@@ -13,20 +13,11 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 
-/**
- * Parses the product listing query string, applies it to the catalogue and builds the
- * filter sidebar. Each facet's counts ignore that facet's own selection, so choosing
- * "Samsung" still shows how many LG models exist.
- */
 final class ProductFilters
 {
     public const PER_PAGE = 12;
 
-    /**
-     * Keys must stay non-numeric: PHP would cast "65" to an int key and break strict matching.
-     *
-     * @var array<string, array{label: string, min: int, max: int}>
-     */
+    /** @var array<string, array{label: string, min: int, max: int}> */
     public const SIZES = [
         'up-to-32' => ['label' => 'Up to 32″', 'min' => 0, 'max' => 32],
         '40-43' => ['label' => '40″ – 43″', 'min' => 33, 'max' => 45],
@@ -115,8 +106,6 @@ final class ProductFilters
     }
 
     /**
-     * Active products matching every filter, optionally ignoring one facet.
-     *
      * @return Builder<Product>
      */
     public function query(?string $except = null): Builder
@@ -177,8 +166,6 @@ final class ProductFilters
     }
 
     /**
-     * Sidebar options with result counts. Options with no results are hidden unless selected.
-     *
      * @return array<string, array{title: string, name: string, multiple: bool, options: array<int, array{value: string, label: string, count: int, checked: bool}>}>
      */
     public function facets(): array
@@ -249,8 +236,6 @@ final class ProductFilters
     }
 
     /**
-     * Removable chips for the current selection (category excluded, it has its own tabs).
-     *
      * @return array<int, array{label: string, url: string}>
      */
     public function activeFilters(): array
@@ -287,8 +272,6 @@ final class ProductFilters
     }
 
     /**
-     * Listing URL for the current filters with some parameters replaced. Always resets the page.
-     *
      * @param  array<string, mixed>  $overrides
      */
     public function url(array $overrides = []): string

@@ -13,8 +13,6 @@ class CreateUser extends CreateRecord
     protected static string $resource = UserResource::class;
 
     /**
-     * `role` is not mass assignable, so it must be set explicitly.
-     *
      * @param  array<string, mixed>  $data
      */
     protected function handleRecordCreation(array $data): Model

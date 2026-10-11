@@ -1,4 +1,3 @@
-{{-- Teej: a red hibiscus opening over a mehendi pattern, Lord Shiva's crescent moon, a swinging jhula, red and green bangles and a pote necklace. --}}
 @use('App\Support\FestiveArt')
 <svg class="festive-scene festive-scene--teej" viewBox="0 0 400 250" aria-hidden="true" focusable="false">
     <x-site.festive.defs/>
@@ -10,7 +9,6 @@
         </radialGradient>
     </defs>
 
-    {{-- Lord Shiva's crescent moon --}}
     <g transform="translate(62 50)">
         <circle r="34" fill="#fde68a" opacity="0.3" filter="url(#fs-blur-10)"/>
         <path d="M2-22A22 22 0 1 0 2 22 17 17 0 1 1 2-22Z" fill="#fde68a"/>
@@ -19,7 +17,6 @@
     <x-site.festive.sparkle :x="26" :y="104" :size="0.5" :delay="1.5" color="#fde68a"/>
     <x-site.festive.sparkle :x="250" :y="40" :size="0.7" :delay="0.9" color="#ffccd5"/>
 
-    {{-- Mehendi pattern drawing itself --}}
     <g transform="translate(160 122)" fill="none" stroke="#f4a261" stroke-opacity="0.55" stroke-width="1.3">
         <circle class="fs-draw" pathLength="1" r="78"/>
         <circle r="70" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0.1 7"/>
@@ -28,7 +25,6 @@
         @endfor
     </g>
 
-    {{-- Hibiscus --}}
     <g transform="translate(160 122)">
         @foreach ([[-150, 0], [150, 0.2]] as [$angle, $delay])
             <g transform="rotate({{ $angle }})">
@@ -52,7 +48,6 @@
         </g>
     </g>
 
-    {{-- Jhula (swing) decorated with marigolds --}}
     <g class="fs-jhula">
         <path d="M300-10V150M352-10V150" stroke="#a16207" stroke-width="2.2"/>
         @for ($y = 6; $y <= 138; $y += 16)
@@ -63,14 +58,12 @@
         <path d="M292 157h68" stroke="#ffd166" stroke-width="1.5"/>
     </g>
 
-    {{-- Red and green bangles --}}
     <g transform="translate(326 226)" fill="none">
         @foreach ([['#c9184a', 5], ['#ffd166', 1.8], ['#2d6a4f', 5], ['#c9184a', 5], ['#ffd166', 1.8], ['#2d6a4f', 5], ['#c9184a', 5]] as $i => [$color, $width])
             <ellipse @if ($color === '#ffd166') class="fs-shine" style="animation-delay: -{{ $i * 0.3 }}s" @endif cy="{{ -$i * 6 }}" rx="30" ry="9" stroke="{{ $color }}" stroke-width="{{ $width }}"/>
         @endforeach
     </g>
 
-    {{-- Pote necklace with a gold tilhari --}}
     @foreach (FestiveArt::along(40, 260, 204, 34, 30) as $i => $bead)
         <circle class="{{ $i % 4 === 0 ? 'fs-shine' : '' }}" style="animation-delay: -{{ $i * 0.15 }}s" cx="{{ $bead['x'] }}" cy="{{ $bead['y'] }}" r="3.4" fill="{{ $i % 2 ? '#2d6a4f' : '#52b788' }}"/>
     @endforeach

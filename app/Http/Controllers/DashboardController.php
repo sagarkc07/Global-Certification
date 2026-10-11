@@ -9,9 +9,6 @@ use Illuminate\View\View;
 
 class DashboardController extends Controller
 {
-    /**
-     * Fortify sends every user here after login, so admins are forwarded to the admin panel.
-     */
     public function __invoke(Request $request): View|RedirectResponse
     {
         /** @var User $user */

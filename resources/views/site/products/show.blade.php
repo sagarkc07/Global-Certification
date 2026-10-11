@@ -71,7 +71,6 @@
     </div>
 
     <section class="container-site grid grid-cols-1 gap-5 pb-10 sm:pt-5 lg:grid-cols-12 lg:gap-12 lg:pb-14">
-        {{-- Gallery --}}
         <div class="-mx-4 sm:mx-0 lg:col-span-7" data-gallery>
             <div class="relative aspect-[4/3] overflow-hidden bg-paper sm:rounded-2xl sm:ring-1 sm:ring-black/[0.05]">
                 @if ($images)
@@ -105,7 +104,6 @@
             @endif
         </div>
 
-        {{-- Summary --}}
         <div class="lg:col-span-5">
             <div class="lg:sticky lg:top-24">
                 <p class="text-[12px] font-semibold tracking-[0.04em] text-accent-600 uppercase">{{ $product->brand ?? $product->category->name }}</p>
@@ -169,7 +167,6 @@
         </div>
     </section>
 
-    {{-- Overview / specifications --}}
     @if ($tabs)
         <section class="section-alt border-t border-black/[0.06] py-8 sm:py-12">
             <div class="container-site">
@@ -223,7 +220,6 @@
         </section>
     @endif
 
-    {{-- Talk to an expert (a dialog with JavaScript, an inline section without it) --}}
     <dialog id="expert" class="sheet" aria-labelledby="expert-title" @if ($errors->any()) data-open-on-load @endif>
         <div class="max-h-[92dvh] overflow-y-auto rounded-t-2xl bg-white shadow-menu sm:max-h-[calc(100dvh-2rem)] sm:rounded-2xl">
             <div class="flex items-start justify-between gap-4 border-b border-black/[0.06] px-4 pt-4 pb-3 sm:px-6 sm:pt-5">
@@ -283,7 +279,6 @@
         </div>
     </dialog>
 
-    {{-- Related --}}
     @if ($related->isNotEmpty())
         <section class="section">
             <div class="container-site">
@@ -303,7 +298,6 @@
         </section>
     @endif
 
-    {{-- Phone action bar --}}
     <div class="buy-bar fixed inset-x-0 bottom-0 z-40 border-t border-black/[0.08] bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl lg:hidden">
         <div class="container-site flex h-[68px] items-center gap-2">
             <div class="min-w-0 flex-1">

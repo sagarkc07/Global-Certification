@@ -10,7 +10,6 @@ return new class extends Migration
     {
         Schema::table('users', function (Blueprint $table) {
             $table->string('security_question')->nullable()->after('password');
-            // Hashed like the password; the plain answer is never stored.
             $table->string('security_answer')->nullable()->after('security_question');
         });
     }

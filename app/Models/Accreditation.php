@@ -12,8 +12,6 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Carbon;
 
 /**
- * An accreditation or membership mark shown next to the ISO services.
- *
  * @property int $id
  * @property string $name
  * @property string|null $reference

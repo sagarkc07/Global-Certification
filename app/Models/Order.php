@@ -52,9 +52,6 @@ class Order extends Model implements Submission
         return "{$this->quantity} × {$this->product_name}";
     }
 
-    /**
-     * True when the product's tracked stock is lower than the quantity asked for.
-     */
     public function exceedsStock(): bool
     {
         $inStock = $this->product?->stock_quantity;

@@ -15,8 +15,5 @@ interface Submission
 
     public function senderName(): string;
 
-    /**
-     * What the request is about, e.g. "2 × Samsung 55″ QLED" or "ISO 9001 – Quality Management".
-     */
     public function subjectLine(): string;
 }

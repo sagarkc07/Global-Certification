@@ -52,8 +52,6 @@ class EditUser extends EditRecord
     }
 
     /**
-     * `role` is not mass assignable, so it must be set explicitly and only when allowed.
-     *
      * @param  User  $record
      * @param  array<string, mixed>  $data
      */

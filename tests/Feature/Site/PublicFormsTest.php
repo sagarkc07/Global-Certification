@@ -488,7 +488,6 @@ class PublicFormsTest extends TestCase
 
     public function test_an_expired_page_goes_back_to_the_form_with_the_typed_details(): void
     {
-        // The CSRF check is normally skipped in tests; this copy runs it.
         $this->app->singleton(PreventRequestForgery::class, fn ($app): PreventRequestForgery => new class($app, $app['encrypter']) extends PreventRequestForgery
         {
             protected function runningUnitTests(): bool

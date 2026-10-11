@@ -1,4 +1,3 @@
-{{-- Christmas and New Year: a tree with twinkling lights and a turning star, gifts and falling snow over the Himalaya. --}}
 @use('App\Support\FestiveArt')
 <svg class="festive-scene festive-scene--christmas-new-year" viewBox="0 0 400 250" aria-hidden="true" focusable="false">
     <x-site.festive.defs/>
@@ -6,7 +5,6 @@
     <path d="M0 210L52 170 90 190 140 146 180 176 230 138 276 172 320 150 400 196V250H0Z" fill="#fff" opacity="0.07"/>
     <path d="M140 146L128 157 135 155 141 161 147 155 152 158ZM230 138L218 149 225 147 231 153 237 147 243 150Z" fill="#fff" opacity="0.3"/>
 
-    {{-- Tree --}}
     <g transform="translate(200 230)">
         <rect x="-8" y="-6" width="16" height="16" fill="#7c4a1e"/>
         <path d="M-74 0H74L0-66Z" fill="#1d7a4f"/>
@@ -22,7 +20,6 @@
         </g>
     </g>
 
-    {{-- Gifts --}}
     @foreach ([[104, 216, 34, 28, '#e63946', '#f4d35e'], [282, 222, 28, 22, '#2a9d8f', '#fff'], [310, 214, 22, 30, '#f4d35e', '#e63946']] as [$x, $y, $width, $height, $box, $ribbon])
         <g transform="translate({{ $x }} {{ $y }})">
             <rect x="{{ -$width / 2 }}" width="{{ $width }}" height="{{ $height }}" rx="2" fill="{{ $box }}"/>
@@ -31,7 +28,6 @@
         </g>
     @endforeach
 
-    {{-- Fairy lights --}}
     @php($bulbs = FestiveArt::along(-6, 406, 8, 34, 21))
     <path d="M-6 8Q200 68 406 8" fill="none" stroke="#1d3b2a" stroke-width="1.5"/>
     @foreach ($bulbs as $i => $bulb)
@@ -40,7 +36,6 @@
         </g>
     @endforeach
 
-    {{-- Snow --}}
     @foreach ([[24, 0], [64, 2.4], [110, 1.1], [150, 3.5], [250, 0.6], [292, 2.9], [338, 1.7], [378, 4.2], [190, 4.8], [40, 5.4], [356, 0.3], [226, 3.1], [86, 6.1], [316, 5.2], [170, 1.9], [272, 4.5]] as [$x, $delay])
         <circle class="fs-snow" style="animation-delay: -{{ $delay }}s" cx="{{ $x }}" cy="0" r="{{ 2.2 + ($x % 3) * 0.7 }}" fill="#fff"/>
     @endforeach

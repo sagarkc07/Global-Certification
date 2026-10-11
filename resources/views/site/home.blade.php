@@ -26,10 +26,8 @@
         $sectors = $site->list('sectors');
     @endphp
 
-    {{-- Slides are edited in admin, so the page's main heading stays fixed for search engines. --}}
     <h1 class="sr-only">{{ __(':company: ISO certification in Nepal', ['company' => $site->string('company_name')]) }}</h1>
 
-    {{-- Hero carousel --}}
     <section class="relative h-[460px] overflow-hidden bg-ink sm:h-[520px] lg:h-[580px]" data-carousel data-interval="8000" aria-roledescription="carousel" aria-label="{{ __('Highlights') }}">
             @foreach ($heroSlides as $slide)
                 <div
@@ -109,7 +107,6 @@
 
     <x-site.iaf-trust :accreditations="$accreditations" />
 
-    {{-- What we do --}}
     @if ($services->isNotEmpty())
         <section class="section">
             <div class="container-site">
@@ -151,7 +148,6 @@
         </section>
     @endif
 
-    {{-- Clients --}}
     @if ($clients->isNotEmpty())
         <section class="border-y border-black/[0.06] bg-paper py-8 sm:py-10" aria-labelledby="clients-strip">
             <div class="container-site flex items-center justify-between gap-4">
@@ -164,7 +160,6 @@
         </section>
     @endif
 
-    {{-- Sectors --}}
     @if ($sectors)
         <section class="section">
             <div class="container-site grid grid-cols-1 gap-5 lg:grid-cols-12 lg:gap-12">
@@ -189,7 +184,6 @@
         </section>
     @endif
 
-    {{-- ISO certification --}}
     <section id="iso-certification" class="section section-alt scroll-mt-16">
         <div class="container-site grid grid-cols-1 items-center gap-6 lg:grid-cols-2 lg:gap-14">
             <div class="relative" data-reveal>
@@ -257,7 +251,6 @@
         </div>
     </section>
 
-    {{-- Our experts --}}
     <x-site.experts :experts="$experts" />
 
     <x-site.gallery :images="$gallery" class="section-alt" />

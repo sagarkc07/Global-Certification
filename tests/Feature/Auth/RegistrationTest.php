@@ -8,9 +8,6 @@ use Illuminate\Support\Facades\Route;
 use Laravel\Fortify\Features;
 use Tests\TestCase;
 
-/**
- * Customers never need an account, so the website offers no public sign-up.
- */
 class RegistrationTest extends TestCase
 {
     use RefreshDatabase;

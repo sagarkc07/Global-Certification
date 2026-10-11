@@ -11,8 +11,6 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Carbon;
 
 /**
- * A software or web design capability shown on the home page.
- *
  * @property int $id
  * @property FeatureGroup $group
  * @property string $icon
@@ -29,7 +27,6 @@ class Feature extends Model
     /** @use HasFactory<FeatureFactory> */
     use HasDisplayOrder, HasFactory;
 
-    /** Icons offered in the admin panel; each must exist in components/site/icon.blade.php. */
     public const ICONS = [
         'squares' => 'Modules / ERP',
         'banknotes' => 'Billing & accounts',

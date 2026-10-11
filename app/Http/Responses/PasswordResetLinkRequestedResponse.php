@@ -8,10 +8,6 @@ use Laravel\Fortify\Contracts\FailedPasswordResetLinkRequestResponse;
 use Laravel\Fortify\Contracts\SuccessfulPasswordResetLinkRequestResponse;
 use Symfony\Component\HttpFoundation\Response;
 
-/**
- * The same answer whether or not the address has an account (or was just sent a link),
- * so the "Forgot password" form can't be used to find out which emails belong to staff.
- */
 class PasswordResetLinkRequestedResponse implements FailedPasswordResetLinkRequestResponse, SuccessfulPasswordResetLinkRequestResponse
 {
     /**

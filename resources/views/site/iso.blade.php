@@ -30,7 +30,6 @@
         <x-site.schema :data="$faqSchema" />
     @endpush
 
-    {{-- Hero --}}
     <section class="border-b border-black/[0.06] bg-paper">
         <div class="container-site grid items-center gap-6 py-6 sm:py-10 lg:grid-cols-2 lg:gap-14 lg:py-14">
             <div>
@@ -57,7 +56,6 @@
         </div>
     </section>
 
-    {{-- Why us --}}
     <section class="py-6 sm:py-10">
         <ul class="container-site grid gap-4 sm:grid-cols-3 sm:gap-6">
             @foreach ($values as $value)
@@ -72,7 +70,6 @@
         </ul>
     </section>
 
-    {{-- Standards --}}
     <section class="section section-alt">
         <div class="container-site">
             <x-site.section-heading
@@ -142,7 +139,6 @@
         </div>
     </section>
 
-    {{-- Process --}}
     <section class="section">
         <div class="container-site">
             <x-site.section-heading
@@ -154,7 +150,6 @@
         </div>
     </section>
 
-    {{-- FAQ --}}
     <section class="section section-alt">
         <div class="container-site grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-12">
             <div class="lg:col-span-4">

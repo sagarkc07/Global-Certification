@@ -7,9 +7,6 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Greetings are Nepali-only by default now; the English line is optional.
-     */
     public function up(): void
     {
         Schema::table('festival_greetings', function (Blueprint $table) {

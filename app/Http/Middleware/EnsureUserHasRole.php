@@ -8,9 +8,6 @@ use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
-/**
- * Usage: ->middleware('role:customer') or ->middleware('role:admin,customer')
- */
 class EnsureUserHasRole
 {
     /**

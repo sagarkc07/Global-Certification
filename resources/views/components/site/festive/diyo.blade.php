@@ -1,4 +1,3 @@
-{{-- A clay oil lamp with a flickering flame, standing on (x, y). --}}
 @props(['x' => 0, 'y' => 0, 'scale' => 1, 'delay' => 0])
 <g transform="translate({{ $x }} {{ $y }}) scale({{ $scale }})">
     <ellipse class="fs-glow" style="animation-delay: -{{ $delay }}s" cx="0" cy="-20" rx="22" ry="24" fill="#ffb000" opacity="0.45" filter="url(#fs-blur-10)"/>

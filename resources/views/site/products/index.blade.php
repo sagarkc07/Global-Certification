@@ -12,7 +12,6 @@
         ? [__('Products') => route('products.index'), $category->name => route('products.index', ['category' => $category->slug])]
         : [__('Products') => route('products.index')]" />
 
-    {{-- Header --}}
     <section class="border-b border-black/[0.06] bg-paper">
         <div class="container-site py-5 sm:py-8">
             <nav aria-label="{{ __('Breadcrumb') }}" class="hidden sm:block">
@@ -65,7 +64,6 @@
         <input type="checkbox" id="filters-toggle" class="sr-only" aria-controls="filters" aria-label="{{ __('Show filters') }}">
         <label for="filters-toggle" class="filter-backdrop" aria-hidden="true"></label>
 
-        {{-- Filters: a bottom sheet on phones, a sticky sidebar on desktop --}}
         <aside class="lg:col-span-3" aria-label="{{ __('Filters') }}">
             <form
                 id="filters"
@@ -174,7 +172,6 @@
             </form>
         </aside>
 
-        {{-- Results --}}
         <div class="lg:col-span-9">
             <div class="sticky top-14 z-20 -mx-4 flex items-center justify-between gap-2 border-b border-black/[0.06] bg-white/95 px-4 py-2 sm:-mx-6 sm:px-6 lg:static lg:mx-0 lg:border-0 lg:bg-transparent lg:p-0">
                 <label for="filters-toggle" class="btn btn-secondary btn-sm cursor-pointer lg:hidden">

@@ -87,7 +87,6 @@
         </div>
     </div>
 
-    {{-- Mobile menu --}}
     <div id="mobile-menu" data-menu hidden class="max-h-[calc(100dvh-56px)] overflow-y-auto overscroll-contain border-t border-black/[0.06] bg-white lg:hidden">
         <div class="container-site py-2">
             <a href="{{ route('home') }}" class="flex items-center justify-between border-b border-black/[0.06] py-3.5 text-[16px] font-semibold" @if (request()->routeIs('home')) aria-current="page" @endif>

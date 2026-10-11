@@ -1,4 +1,3 @@
-{{-- Ornamental scrollwork above (or, flipped, below) a card title. Drawn in the current text colour. --}}
 @props(['flip' => false])
 <svg {{ $attributes->class(['festive-flourish', 'festive-flourish--flip' => $flip]) }} viewBox="0 0 240 24" aria-hidden="true" focusable="false">
     @foreach (['', 'translate(240 0) scale(-1 1)'] as $side)

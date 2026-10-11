@@ -1,7 +1,5 @@
-{{-- Dashain card: a child swinging on a bamboo ping under the autumn sun, kites in the sky, jamara and a thaal of red tika. The title sits in the open sky below the ping. --}}
 @use('App\Support\FestiveArt')
 @php
-    // Bamboo poles of the ping: [x1, y1, x2, y2] from the ground up to the leafy top. Each pair crosses where the swing hangs.
     $poles = [
         'back' => [[62, 288, 182, 22], [232, 288, 112, 22]],
         'front' => [[37, 292, 156, 28], [205, 292, 86, 28]],
@@ -32,7 +30,6 @@
 
     <rect width="400" height="500" fill="url(#dsh-sky)"/>
 
-    {{-- Sun --}}
     <g transform="translate(262 112)">
         <circle r="96" fill="#fffbe0" opacity="0.55" filter="url(#fs-blur-10)"/>
         <g class="fs-spin-slow" fill="#fff8d6" opacity="0.35">
@@ -43,19 +40,16 @@
         <circle r="44" fill="#fffbea"/>
     </g>
 
-    {{-- Distant Himalaya and hills --}}
     <path d="M0 246L38 220 66 232 112 196 150 222 194 198 236 226 288 186 330 216 368 202 400 220V300H0Z" fill="#fff" opacity="0.22"/>
     <path d="M112 196L103 205 110 203 114 209 119 203 124 206ZM288 186L278 196 285 194 290 200 295 194 301 197Z" fill="#fff" opacity="0.5"/>
     <path d="M0 282Q70 252 150 276T300 268 400 278V345H0Z" fill="url(#dsh-hill)"/>
 
-    {{-- Birds --}}
     @foreach ([[0, 0], [22, 9], [-16, 12]] as $i => [$dx, $dy])
         <g transform="translate({{ $dx }} {{ 64 + $dy }})">
             <path class="fs-fly" style="animation-delay: -{{ 3 + $i * 1.4 }}s" d="M0 0Q5-5 10 0Q15-5 20 0" fill="none" stroke="#8a3b12" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/>
         </g>
     @endforeach
 
-    {{-- Kites, with their strings running down out of the card --}}
     @foreach ([[334, 58, 1.15, ['#e5383b', '#ff7a90', '#c9184a', '#ff4d6d'], 0], [258, 170, 0.85, ['#3a86ff', '#7fb2ff', '#2f5fd0', '#5aa0ff'], 1.6], [372, 214, 0.55, ['#ffb000', '#ffd166', '#e08900', '#ffc23d'], 0.8], [60, 34, 0.5, ['#7b2cbf', '#b07ae0', '#5a189a', '#9d4edd'], 2.4]] as [$x, $y, $scale, $colors, $delay])
         <path d="M{{ $x }} {{ $y + 4 }}Q{{ $x + 10 }} {{ $y + 160 }} {{ $x > 200 ? 430 : -30 }} 520" fill="none" stroke="#fff" stroke-opacity="0.5" stroke-width="0.8"/>
         <g transform="translate({{ $x }} {{ $y }}) scale({{ $scale }})">
@@ -71,7 +65,6 @@
         </g>
     @endforeach
 
-    {{-- Ping: two pairs of bamboo poles, tied where they cross, with leafy tops --}}
     @foreach ($poles as $row => $pair)
         <g @if ($row === 'back') opacity="0.62" @endif>
             @foreach ($pair as [$x1, $y1, $x2, $y2])
@@ -93,7 +86,6 @@
     <path d="M121 106L147 100" stroke="#7a4a1f" stroke-width="5" stroke-linecap="round"/>
     <path d="M117 100L126 112M143 94L152 106" stroke="#7a4a1f" stroke-width="3" stroke-linecap="round"/>
 
-    {{-- The swing and the child on it --}}
     <g class="fs-ping">
         <path d="M128 104L121 277M140 104L147 277" stroke="#7a4a1f" stroke-width="2.4"/>
         <rect x="114" y="276" width="40" height="6" rx="2" fill="#6b3b17"/>
@@ -111,11 +103,9 @@
         <path d="M130 210.2Q134 208.8 138 210.2" fill="none" stroke="#ffd166" stroke-width="1"/>
     </g>
 
-    {{-- Field --}}
     <path d="M0 448Q120 426 200 438T400 440V500H0Z" fill="url(#dsh-field)"/>
     <path d="M0 470Q140 452 260 466T400 462V500H0Z" fill="#3f6b1c" opacity="0.6"/>
 
-    {{-- Jamara bundles tied with red thread, with a red sayapatri flower --}}
     @foreach ([[46, 488, 0, 1], [354, 488, 1.3, -1]] as [$x, $y, $delay, $side])
         <g transform="translate({{ $x }} {{ $y }})">
             <g class="fs-sway" style="animation-delay: -{{ $delay }}s">
@@ -137,7 +127,6 @@
         </g>
     @endforeach
 
-    {{-- Thaal of red tika with rice, jamara and a diyo --}}
     <g transform="translate(200 474)">
         <ellipse cy="4" rx="64" ry="13" fill="#7a4a12" opacity="0.35"/>
         <ellipse rx="62" ry="13" fill="url(#fs-gold)"/>

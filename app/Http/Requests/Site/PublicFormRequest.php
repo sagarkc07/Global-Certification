@@ -8,11 +8,6 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Validation\Validator;
 
-/**
- * Base request for public website forms. Adds spam protection on top of the field rules:
- * a hidden honeypot field and a signed timestamp that rejects instant (bot) submissions.
- * Rate limiting is applied separately by the `throttle:public-forms` route middleware.
- */
 abstract class PublicFormRequest extends FormRequest
 {
     public const MIN_SECONDS = 3;
@@ -83,8 +78,6 @@ abstract class PublicFormRequest extends FormRequest
     }
 
     /**
-     * Validated form fields without the spam-protection fields.
-     *
      * @return array<string, mixed>
      */
     public function fields(): array
@@ -101,8 +94,6 @@ abstract class PublicFormRequest extends FormRequest
     }
 
     /**
-     * A person's name in any script (e.g. Nepali): letters, spaces, dots, apostrophes and hyphens, never digits.
-     *
      * @return array<int, string>
      */
     protected function personNameRules(): array
@@ -111,9 +102,6 @@ abstract class PublicFormRequest extends FormRequest
     }
 
     /**
-     * Free text such as an address, company or message: digits are fine ("Pokhara-27"),
-     * but it must contain at least one real word, so "2345" or "!!!" are rejected.
-     *
      * @return array<int, string>
      */
     protected function textRules(bool $required = true, int $min = 2, int $max = 255): array
@@ -121,10 +109,6 @@ abstract class PublicFormRequest extends FormRequest
         return [$required ? 'required' : 'nullable', 'string', 'regex:/\p{L}{2,}/u', "min:{$min}", "max:{$max}"];
     }
 
-    /**
-     * Each rendered form can be sent once, so a double click, a resubmit after pressing Back,
-     * or a replayed request never creates a second copy of the same submission.
-     */
     private function claimFormToken(): bool
     {
         $token = $this->input('form_token');

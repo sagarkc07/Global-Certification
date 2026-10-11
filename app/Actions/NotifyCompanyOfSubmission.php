@@ -22,10 +22,6 @@ class NotifyCompanyOfSubmission
 {
     public function __construct(private SiteSettings $settings, private AdminPush $push) {}
 
-    /**
-     * Emails the company, puts a notification in the admin panel and on admins' phones.
-     * A failure is logged but never shown to the visitor, because the submission is already safely stored.
-     */
     public function handle(Model&Submission $submission, NewSubmissionReceived $notification): void
     {
         try {
@@ -43,7 +39,6 @@ class NotifyCompanyOfSubmission
         if ($this->push->isConfigured()) {
             $message = $this->pushMessage($submission, $notification->title);
 
-            // Sent once the visitor's page has been returned, so a slow push service never delays it.
             defer(function () use ($message): void {
                 try {
                     $this->push->toAdmins($message);
@@ -74,7 +69,6 @@ class NotifyCompanyOfSubmission
                     ->label(__('View request'))
                     ->button()
                     ->url($viewUrl)
-                    // The admin panel navigates without a page reload, so the slide-over must be closed explicitly.
                     ->alpineClickHandler("markAsRead(); \$dispatch('close-modal', { id: 'database-notifications' })"),
                 Action::make('markAsRead')
                     ->label(__('Mark as read'))
@@ -82,14 +76,9 @@ class NotifyCompanyOfSubmission
                     ->markAsRead(),
             ]);
 
-        // Filament queues database notifications; sent now, they don't depend on a queue worker.
         Notification::sendNow($admins, $notification->toDatabase());
     }
 
-    /**
-     * What was asked for, then name (and company), email and phone, one per line.
-     * Visitor text is escaped because the body is rendered as HTML.
-     */
     private function summary(Model&Submission $submission): string
     {
         $company = $submission->getAttribute('company_name') ?? $submission->getAttribute('company');
@@ -120,8 +109,6 @@ class NotifyCompanyOfSubmission
     }
 
     /**
-     * Plain text for the lock screen: what was asked for, then who asked and their phone.
-     *
      * @return array{title: string, body: string, url: string, tag: string}
      */
     private function pushMessage(Model&Submission $submission, string $title): array

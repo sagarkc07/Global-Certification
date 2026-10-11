@@ -1,4 +1,3 @@
-{{-- Festival greeting: an animated, illustrated greeting card over the dimmed page, with confetti (or petals, or colour powder) and fireworks from resources/js/festive.js. Stays hidden without JavaScript. --}}
 @if ($greeting)
     @php
         $theme = $greeting->theme;

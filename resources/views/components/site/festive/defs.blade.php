@@ -1,4 +1,3 @@
-{{-- Gradients and glows shared by the festival illustrations. Only one illustration is on a page, so the ids are unique. --}}
 <defs>
     <radialGradient id="fs-flame" cx="50%" cy="78%" r="72%">
         <stop offset="0" stop-color="#fffbe6"/>

@@ -7,9 +7,6 @@ use Illuminate\Support\Facades\DB;
 
 return new class extends Migration
 {
-    /**
-     * The wording the sample greetings were seeded with: [Nepali greeting, English heading, start of the English message].
-     */
     private const OLD = [
         'dashain' => ['विजया दशमीको हार्दिक शुभकामना', 'Happy Dashain', 'May this Dashain bring you'],
         'tihar' => ['शुभ दीपावली', 'Happy Tihar', 'May the festival of lights brighten'],
@@ -20,10 +17,6 @@ return new class extends Migration
         'celebration' => ['हार्दिक शुभकामना', 'Season\'s greetings', 'Warm wishes to you and your family'],
     ];
 
-    /**
-     * Greetings are Nepali-only cards now. Wording that staff never changed is swapped for the new
-     * Nepali wording; anything they wrote themselves is left alone.
-     */
     public function up(): void
     {
         foreach (DB::table('festival_greetings')->get() as $row) {
@@ -55,9 +48,6 @@ return new class extends Migration
         }
     }
 
-    /**
-     * Puts the old Nepali greeting and English heading back on greetings still using the new wording.
-     */
     public function down(): void
     {
         foreach (DB::table('festival_greetings')->get() as $row) {

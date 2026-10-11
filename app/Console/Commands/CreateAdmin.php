@@ -15,10 +15,6 @@ use function Laravel\Prompts\confirm;
 use function Laravel\Prompts\password;
 use function Laravel\Prompts\text;
 
-/**
- * The password is typed into a hidden prompt and saved only as a bcrypt hash,
- * so it never appears in code, shell history or the database.
- */
 #[Signature('app:create-admin
     {--email= : Email of an existing user to promote, or of the new admin}
     {--username= : Sign-in username for the new admin, e.g. "admin"}')]

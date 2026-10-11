@@ -12,8 +12,6 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Carbon;
 
 /**
- * A "What we do" card on the home page.
- *
  * @property int $id
  * @property string $title
  * @property string $summary

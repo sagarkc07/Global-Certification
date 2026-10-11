@@ -11,9 +11,6 @@ class DatabaseSeeder extends Seeder
 {
     use WithoutModelEvents;
 
-    /**
-     * Seed the application's database with demo accounts (password: "password").
-     */
     public function run(): void
     {
         if (app()->isProduction()) {

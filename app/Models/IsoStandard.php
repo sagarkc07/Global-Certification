@@ -52,25 +52,16 @@ class IsoStandard extends Model
         return 'slug';
     }
 
-    /**
-     * Short number shown inside the seal, e.g. "9001".
-     */
     public function sealNumber(): string
     {
         return preg_match('/\d{4,5}/', $this->code, $m) === 1 ? $m[0] : $this->code;
     }
 
-    /**
-     * Code without the edition year, e.g. "ISO 9001" or "ISO/IEC 27001".
-     */
     public function shortCode(): string
     {
         return trim(Str::before($this->code, ':'));
     }
 
-    /**
-     * Photo for the standard's page: images/site/{slug}.jpg when bundled, otherwise a general audit photo.
-     */
     public function imageUrl(): string
     {
         $path = "images/site/{$this->slug}.jpg";

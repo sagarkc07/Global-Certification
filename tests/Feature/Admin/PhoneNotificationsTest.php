@@ -51,8 +51,6 @@ class PhoneNotificationsTest extends TestCase
     }
 
     /**
-     * Push services answer with these responses, in order; what was sent is kept in $this->sent.
-     *
      * @param  list<Response|ConnectException>  $responses
      */
     private function fakePushServices(array $responses): void
@@ -185,7 +183,6 @@ class PhoneNotificationsTest extends TestCase
         $this->assertSame($subscription['endpoint'], $device->endpoint);
         $this->assertSame($subscription['keys']['p256dh'], $device->public_key);
 
-        // The same phone signed in as another admin now notifies that admin.
         $other = User::factory()->admin()->create();
         Livewire::actingAs($other)->test(PhoneNotifications::class)->call('saveSubscription', $subscription, true);
 
@@ -257,7 +254,6 @@ class PhoneNotificationsTest extends TestCase
         $android = PushSubscription::factory()->create(PushSubscriptionFactory::browserSubscription('https://fcm.googleapis.com/fcm/send/abc123'));
         $customerDevice = PushSubscription::factory()->for(User::factory())->create();
 
-        // The iPhone accepts it; the Android app was removed, so the push service says the device is gone.
         $this->fakePushServices([new Response(201), new Response(410)]);
 
         $this->requestIsoQuotation();

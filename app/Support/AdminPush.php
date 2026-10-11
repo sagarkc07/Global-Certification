@@ -17,8 +17,6 @@ use Minishlink\WebPush\WebPush;
 use Psr\Http\Client\ClientInterface;
 
 /**
- * Sends phone notifications (Web Push) to admins who switched them on in "Phone notifications".
- *
  * @phpstan-type PushMessage array{title: string, body: string, url: string, tag?: string}
  */
 class AdminPush
@@ -41,8 +39,6 @@ class AdminPush
     }
 
     /**
-     * Sends to every admin's devices. Nothing happens until the VAPID keys are set.
-     *
      * @param  PushMessage  $message
      */
     public function toAdmins(array $message): int
@@ -71,9 +67,6 @@ class AdminPush
         return $this->send($user->pushSubscriptions()->get(), $message);
     }
 
-    /**
-     * Requests still marked "New", shown as the number on the app icon.
-     */
     public static function newRequestCount(): int
     {
         return array_sum(array_map(
@@ -83,8 +76,6 @@ class AdminPush
     }
 
     /**
-     * Devices that the push service says are gone (app removed, notifications switched off) are forgotten.
-     *
      * @param  Collection<int, PushSubscription>  $subscriptions
      * @param  PushMessage  $message
      */
@@ -109,7 +100,6 @@ class AdminPush
                 'publicKey' => $publicKey,
                 'privateKey' => $privateKey,
             ]],
-            // A day to reach a phone that is switched off; "high" wakes it straight away.
             ['TTL' => 86400, 'urgency' => 'high'],
             $this->client ?? new Client(['timeout' => $timeout, 'connect_timeout' => $timeout, 'allow_redirects' => false]),
         );

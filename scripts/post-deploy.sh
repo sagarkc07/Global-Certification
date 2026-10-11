@@ -1,7 +1,4 @@
 #!/usr/bin/env bash
-#
-# Run on the server (cPanel Terminal or SSH) after extracting a new package:
-#   cd ~/global-certification && bash scripts/post-deploy.sh
 
 set -euo pipefail
 
@@ -22,7 +19,6 @@ grep -q '^APP_KEY=base64:' .env || fail "APP_KEY is empty in .env. Generate one 
 grep -q '^APP_ENV=production' .env || fail "APP_ENV must be production."
 grep -q '^APP_DEBUG=false' .env || fail "APP_DEBUG must be false in production."
 
-# Phone notifications are optional: warn, don't stop the deploy.
 $PHP_BIN -r 'exit(extension_loaded("openssl") && extension_loaded("curl") ? 0 : 1);' \
     || printf 'WARNING: enable the openssl and curl PHP extensions (Select PHP Version > Extensions) for phone notifications.\n'
 grep -q '^VAPID_PUBLIC_KEY=.\+' .env \
@@ -35,8 +31,6 @@ chmod -R ug+rwX storage bootstrap/cache
 step "Entering maintenance mode"
 $PHP_BIN artisan down --retry=30 || true
 
-# If anything below fails the site deliberately stays in maintenance mode,
-# because serving new code against a half-migrated database causes errors.
 trap 'printf "\nDEPLOY FAILED. The site is still in maintenance mode.\nFix the error above, then re-run this script (or run: php artisan up).\n" >&2' ERR
 
 step "Running database migrations"

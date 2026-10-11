@@ -4,9 +4,6 @@ namespace App\Filament\Support;
 
 use App\Enums\SubmissionStatus;
 
-/**
- * Shows how many submissions are still "New" next to the inbox in the sidebar.
- */
 trait HasNewSubmissionsBadge
 {
     public static function getNavigationBadge(): ?string

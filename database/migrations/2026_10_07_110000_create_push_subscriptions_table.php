@@ -12,7 +12,6 @@ return new class extends Migration
             $table->id();
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
             $table->text('endpoint');
-            // Endpoints can be longer than MySQL allows in a unique index, so their SHA-256 is unique instead.
             $table->char('endpoint_hash', 64)->unique();
             $table->string('public_key');
             $table->string('auth_token');

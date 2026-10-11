@@ -1,4 +1,3 @@
-{{-- A swaying string of marigolds (sayapatri) hung between (x1, y) and (x2, y). --}}
 @use('App\Support\FestiveArt')
 @props(['x1', 'x2', 'y' => 8, 'droop' => 30, 'count' => 13, 'delay' => 0, 'size' => 7.5])
 <g class="fs-swing" style="animation-delay: {{ $delay }}s">

@@ -54,8 +54,6 @@ class HeroSlide extends Model
     }
 
     /**
-     * Buttons with both a label and a safe URL.
-     *
      * @return array<int, array{label: string, url: string}>
      */
     public function actions(): array

@@ -2,7 +2,6 @@
     <div class="flex flex-col gap-6">
         <x-auth-header :title="__('Sign in to the admin')" :description="__('For staff managing the website. Customers don\'t need an account.')" />
 
-        <!-- Session Status -->
         <x-auth-session-status class="text-center" :status="session('status')" />
 
         <x-passkey-verify :separator="__('Or sign in with your username')" />
@@ -22,7 +21,6 @@
                 spellcheck="false"
             />
 
-            <!-- Password -->
             <div class="relative">
                 <flux:input
                     name="password"
@@ -40,7 +38,6 @@
                 @endif
             </div>
 
-            <!-- Remember Me -->
             <flux:checkbox name="remember" :label="__('Keep me signed in on this device')" :checked="old('remember')" />
 
             <flux:button variant="primary" type="submit" class="w-full" data-test="login-button">

@@ -4,9 +4,6 @@ namespace App\Policies;
 
 use App\Models\User;
 
-/**
- * Shared policy for admin-managed website content (hero slides, services, features, clients).
- */
 class WebsiteContentPolicy
 {
     public function viewAny(User $user): bool

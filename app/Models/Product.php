@@ -53,7 +53,6 @@ use Illuminate\Support\Number;
     'specifications', 'price', 'price_note', 'stock_status', 'stock_quantity', 'image_path', 'gallery', 'is_featured',
     'sort_order', 'is_active',
 ])]
-// The stock count is for admins only.
 #[Hidden(['stock_quantity'])]
 class Product extends Model
 {
@@ -106,9 +105,6 @@ class Product extends Model
         return $this->screen_size !== null;
     }
 
-    /**
-     * Physical goods have stock; software, websites and ISO document kits don't.
-     */
     public function isStocked(): bool
     {
         return in_array($this->category->enquiryService(), [EnquiryService::SmartTv, EnquiryService::Other], true);
@@ -119,9 +115,6 @@ class Product extends Model
         $this->update(['stock_status' => StockStatus::OutOfStock, 'stock_quantity' => 0]);
     }
 
-    /**
-     * Without a count the product is simply "In stock" and its stock isn't tracked.
-     */
     public function restock(?int $quantity): void
     {
         $this->update([
@@ -150,8 +143,6 @@ class Product extends Model
     }
 
     /**
-     * Main image followed by the gallery images.
-     *
      * @return array<int, string>
      */
     public function imageUrls(): array
@@ -162,8 +153,6 @@ class Product extends Model
     }
 
     /**
-     * Short spec line for listings, e.g. "55″ · 4K · QLED · Google TV".
-     *
      * @return array<int, string>
      */
     public function keySpecs(): array
@@ -177,8 +166,6 @@ class Product extends Model
     }
 
     /**
-     * Full specification table: structured TV fields first, then free-form specifications.
-     *
      * @return array<string, string>
      */
     public function specificationTable(): array

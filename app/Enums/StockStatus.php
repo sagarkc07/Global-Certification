@@ -12,7 +12,6 @@ enum StockStatus: string implements HasColor, HasLabel
     case OnOrder = 'on_order';
     case OutOfStock = 'out_of_stock';
 
-    /** At or below this many units a product shows "Only a few left". */
     public const LOW_STOCK_THRESHOLD = 5;
 
     public static function forQuantity(int $quantity): self

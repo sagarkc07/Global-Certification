@@ -26,8 +26,6 @@ class PushSubscriptionFactory extends Factory
     }
 
     /**
-     * Real keys, as a browser makes them, so payloads can be encrypted in tests.
-     *
      * @return array{endpoint: string, public_key: string, auth_token: string, content_encoding: string}
      */
     public static function browserSubscription(string $endpoint): array

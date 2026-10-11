@@ -1,4 +1,3 @@
-{{-- Nepali New Year: the sun rising over the Himalaya, a pagoda, the Bisket Jatra lingo pole, prayer flags and laliguras in bloom. --}}
 @use('App\Support\FestiveArt')
 <svg class="festive-scene festive-scene--nepali-new-year" viewBox="0 0 400 250" aria-hidden="true" focusable="false">
     <x-site.festive.defs/>
@@ -14,7 +13,6 @@
         </linearGradient>
     </defs>
 
-    {{-- Rising sun --}}
     <g class="fs-rise">
         <g transform="translate(200 132)">
             <circle r="70" fill="#fcd34d" opacity="0.28" filter="url(#fs-blur-10)"/>
@@ -27,19 +25,16 @@
         </g>
     </g>
 
-    {{-- Birds --}}
     @foreach ([[70, 0], [86, 1.2], [60, 6.5]] as [$y, $delay])
         <g class="fs-fly" style="animation-delay: -{{ $delay }}s">
             <path d="M0 {{ $y }}q5-5 10 0q5-5 10 0" fill="none" stroke="#f0fdfa" stroke-width="1.4" stroke-linecap="round"/>
         </g>
     @endforeach
 
-    {{-- Himalaya --}}
     <path d="M0 182L52 150 82 164 132 110 162 136 200 96 240 132 276 108 322 142 360 124 400 150V250H0Z" fill="url(#nny-range)"/>
     <path d="M132 110L118 125 127 122 133 129 140 121 147 125ZM200 96L184 112 193 109 200 117 207 108 216 113ZM276 108L263 122 271 119 277 126 284 118 291 122Z" fill="#f0fdfa"/>
     <path d="M0 214C60 194 110 208 160 199 220 189 262 207 320 196 360 190 386 197 400 194V250H0Z" fill="#134e4a"/>
 
-    {{-- Pagoda --}}
     <g transform="translate(96 220)">
         <rect x="-30" y="-8" width="60" height="8" fill="#7c2d12"/>
         <rect x="-18" y="-34" width="36" height="26" fill="#9a3412"/>
@@ -53,7 +48,6 @@
         <circle cy="-105" r="2.5" fill="#fde68a"/>
     </g>
 
-    {{-- Bisket Jatra lingo pole with its long banners --}}
     <g transform="translate(312 228)">
         <path d="M0 0V-150" stroke="#a16207" stroke-width="4" stroke-linecap="round"/>
         <path d="M-15-138H15" stroke="#a16207" stroke-width="3" stroke-linecap="round"/>
@@ -62,7 +56,6 @@
         <circle cy="-152" r="3" fill="#fde68a"/>
     </g>
 
-    {{-- Prayer flags --}}
     <path d="M-4 18Q200 78 404 18" fill="none" stroke="#e2e8f0" stroke-opacity="0.6"/>
     @foreach (FestiveArt::along(-4, 404, 18, 30, 17) as $i => $point)
         @continue($i === 0 || $i === 16)
@@ -71,7 +64,6 @@
         </g>
     @endforeach
 
-    {{-- Laliguras, Nepal's national flower --}}
     @foreach ([[32, 228, 1], [368, 226, -1]] as [$x, $y, $flip])
         <g transform="translate({{ $x }} {{ $y }}) scale({{ $flip }} 1)">
             @foreach ([[-14, 4, -30], [12, 2, 40], [2, -14, 10], [-22, -10, -70], [20, -12, 75]] as [$lx, $ly, $angle])

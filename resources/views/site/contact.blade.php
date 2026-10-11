@@ -38,7 +38,6 @@
     </x-site.page-hero>
 
     <section class="container-site grid grid-cols-1 gap-6 py-5 sm:py-10 lg:grid-cols-12 lg:gap-10 lg:py-14">
-        {{-- Forms --}}
         <div class="lg:col-span-8">
             <nav class="tab-list" aria-label="{{ __('Choose a form') }}">
                 @foreach (['message' => __('General message'), 'enquiry' => __('Product or service enquiry')] as $key => $label)
@@ -114,7 +113,6 @@
             </div>
         </div>
 
-        {{-- Contact details --}}
         <aside class="space-y-4 lg:col-span-4">
             <div class="rounded-2xl bg-paper p-4 sm:p-5">
                 <h2 class="text-[15px] font-semibold">{{ $site->string('company_name') }}</h2>

@@ -213,9 +213,6 @@ class FestivalGreetingResource extends Resource
         return '<span style="display:inline-flex;align-items:center;gap:0;padding-left:3px;margin-right:8px;vertical-align:middle">'.$dots.'</span>';
     }
 
-    /**
-     * Fills in the theme's suggested wording, without overwriting anything staff have typed themselves.
-     */
     private static function fillSuggestedText(Get $get, Set $set, ?string $state, ?string $old): void
     {
         $theme = FestivalTheme::tryFrom((string) $state);

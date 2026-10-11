@@ -17,9 +17,6 @@ use Filament\Tables\Filters\SelectFilter;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
-/**
- * Table columns, filters, actions and panels shared by the four request inboxes.
- */
 final class Submissions
 {
     public static function referenceColumn(): TextColumn
@@ -34,9 +31,6 @@ final class Submissions
             ->visibleFrom('md');
     }
 
-    /**
-     * Hidden on phones, where the inbox tabs already show which status a request has.
-     */
     public static function statusColumn(): TextColumn
     {
         return TextColumn::make('status')->badge()->sortable()->visibleFrom('md');
@@ -132,9 +126,6 @@ final class Submissions
         ]));
     }
 
-    /**
-     * Status, dates and staff notes, shown beside every request.
-     */
     public static function trackingSection(): Section
     {
         return Section::make('Tracking')

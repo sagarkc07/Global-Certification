@@ -49,21 +49,14 @@ class User extends Authenticatable implements FilamentUser, MustVerifyEmail, Pas
 
     public const USERNAME_PATTERN = '/^[A-Za-z0-9._-]+$/';
 
-    /** Suggested when setting a question, and shown for unknown accounts so the reset form doesn't reveal who has one. */
     public const DEFAULT_SECURITY_QUESTION = 'Which college did you complete your Bachelors?';
 
-    /**
-     * `role` is intentionally not fillable so it can never be set from user input.
-     *
-     * @var array<string, mixed>
-     */
+    /** @var array<string, mixed> */
     protected $attributes = [
         'role' => 'customer',
     ];
 
     /**
-     * Get the attributes that should be cast.
-     *
      * @return array<string, string>
      */
     protected function casts(): array
@@ -77,8 +70,6 @@ class User extends Authenticatable implements FilamentUser, MustVerifyEmail, Pas
     }
 
     /**
-     * Usernames are case-insensitive, so they are always stored in lowercase.
-     *
      * @return Attribute<string|null, string|null>
      */
     protected function username(): Attribute
@@ -89,8 +80,6 @@ class User extends Authenticatable implements FilamentUser, MustVerifyEmail, Pas
     }
 
     /**
-     * Stored in lowercase because sign-in and the password reset form lowercase what is typed.
-     *
      * @return Attribute<string, string>
      */
     protected function email(): Attribute
@@ -101,8 +90,6 @@ class User extends Authenticatable implements FilamentUser, MustVerifyEmail, Pas
     }
 
     /**
-     * A mail server outage shows a message on the form instead of an error page.
-     *
      * @param  string  $token
      *
      * @throws ValidationException
@@ -133,9 +120,6 @@ class User extends Authenticatable implements FilamentUser, MustVerifyEmail, Pas
         return filled($this->security_question) && filled($this->security_answer);
     }
 
-    /**
-     * Capital letters and extra spaces don't matter ("my  answer" matches "My Answer"); anything else does.
-     */
     public function checkSecurityAnswer(#[\SensitiveParameter] string $answer): bool
     {
         $hash = $this->security_answer;
@@ -149,9 +133,6 @@ class User extends Authenticatable implements FilamentUser, MustVerifyEmail, Pas
         return Str::lower(Str::squish($answer));
     }
 
-    /**
-     * Staff sign in with either their username or their email address. Usernames can't contain "@".
-     */
     public static function findForLogin(string $login): ?self
     {
         $login = Str::lower(trim($login));
@@ -191,9 +172,6 @@ class User extends Authenticatable implements FilamentUser, MustVerifyEmail, Pas
         return $panel->getId() === 'admin' && $this->isAdmin();
     }
 
-    /**
-     * Get the user's initials
-     */
     public function initials(): string
     {
         $initials = Str::initials($this->name, true);

@@ -78,8 +78,6 @@ class PageController extends Controller
     }
 
     /**
-     * Featured standards are shown in full and the rest only briefly. When none is featured, all are shown in full.
-     *
      * @return array{standards: Collection<int, IsoStandard>, featuredStandards: Collection<int, IsoStandard>, otherStandards: Collection<int, IsoStandard>}
      */
     private function standards(): array

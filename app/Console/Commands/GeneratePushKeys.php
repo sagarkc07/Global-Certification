@@ -7,11 +7,6 @@ use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 use Minishlink\WebPush\VAPID;
 
-/**
- * Creates the VAPID key pair that signs phone notifications. New keys switch off every phone
- * that was set up with the old ones (each has to tap "Turn on" again), so existing keys are kept
- * unless --force is given.
- */
 #[Signature('push:keys
     {--write : Save the keys in the .env file instead of showing them}
     {--force : Replace keys that are already set}')]

@@ -30,7 +30,6 @@ class Client extends Model
     /** @use HasFactory<ClientFactory> */
     use HasDisplayOrder, HasFactory;
 
-    /** Legal suffixes ignored when building initials. */
     private const SUFFIXES = ['pvt', 'pvt.', 'ltd', 'ltd.', 'limited', 'private', 'p.', 'l.', 'co', 'co.', 'inc', 'inc.', '&', 'and', 'the'];
 
     /**
@@ -51,17 +50,11 @@ class Client extends Model
         return PublicDisk::url($this->logo_path);
     }
 
-    /**
-     * Whether the company name should be printed next to the logo.
-     */
     public function showsName(): bool
     {
         return $this->logo_path === null || ! $this->logo_has_name;
     }
 
-    /**
-     * Up to two initials for the fallback monogram, e.g. "Pokhara Dairy Udhyog" => "PD".
-     */
     public function initials(): string
     {
         $words = array_values(array_filter(

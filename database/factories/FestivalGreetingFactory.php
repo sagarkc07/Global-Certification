@@ -7,8 +7,6 @@ use App\Models\FestivalGreeting;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * Live by default: switched on, started an hour ago and ending in a week.
- *
  * @extends Factory<FestivalGreeting>
  */
 class FestivalGreetingFactory extends Factory

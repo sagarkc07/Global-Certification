@@ -2,54 +2,11 @@
 
 return [
 
-    /*
-    |--------------------------------------------------------------------------
-    | Company notification email
-    |--------------------------------------------------------------------------
-    |
-    | Every form submission (ISO request, enquiry, contact message, order)
-    | is emailed to this address. Can be overridden in the admin panel via
-    | the "notification_email" setting.
-    |
-    */
-
     'notification_email' => env('SITE_NOTIFICATION_EMAIL') ?: env('MAIL_FROM_ADDRESS', 'info@example.com'),
-
-    /*
-    |--------------------------------------------------------------------------
-    | Local time
-    |--------------------------------------------------------------------------
-    |
-    | Dates are stored in UTC. The admin panel shows and accepts them in this
-    | timezone, and visit statistics count days by it.
-    |
-    */
 
     'timezone' => 'Asia/Kathmandu',
 
-    /*
-    |--------------------------------------------------------------------------
-    | Visit statistics
-    |--------------------------------------------------------------------------
-    |
-    | Page views are counted without cookies and without storing IP addresses.
-    | Rows older than this many days are deleted by the daily scheduler.
-    |
-    */
-
     'visits_retention_days' => 400,
-
-    /*
-    |--------------------------------------------------------------------------
-    | Search engines and analytics
-    |--------------------------------------------------------------------------
-    |
-    | google_analytics_id: the GA4 measurement ID ("G-XXXXXXXXXX").
-    | *_site_verification: the "content" value of the verification meta tag
-    | from Google Search Console and Bing Webmaster Tools.
-    | Leave empty to switch a feature off.
-    |
-    */
 
     'analytics' => [
         'google_analytics_id' => env('GOOGLE_ANALYTICS_ID'),
@@ -57,20 +14,7 @@ return [
         'bing_site_verification' => env('BING_SITE_VERIFICATION'),
     ],
 
-    /*
-    | Other names people search for the company by, given to search engines.
-    */
-
     'alternate_names' => ['GCNPL', 'GCNPL Pvt. Ltd.'],
-
-    /*
-    |--------------------------------------------------------------------------
-    | Default site content
-    |--------------------------------------------------------------------------
-    |
-    | Used whenever a value has not been saved in the `settings` table yet.
-    |
-    */
 
     'defaults' => [
         'company_name' => env('APP_NAME', 'Global Certification'),

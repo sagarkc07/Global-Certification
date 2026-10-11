@@ -22,23 +22,16 @@ return Application::configure(basePath: dirname(__DIR__))
             'track-visits' => RecordPageView::class,
         ]);
         $middleware->append(SecurityHeaders::class);
-        // Only APP_URL's host (and its subdomains) is served, so a forged Host header can't put another
-        // domain into password-reset links. Laravel skips this check in the local environment.
         $middleware->trustHosts();
-        // A proxy on the same machine (e.g. a Cloudflare tunnel for testing on a phone) passes on that the
-        // visitor used https, so links and assets stay https. Proxies elsewhere are never trusted.
         $middleware->trustProxies(at: ['127.0.0.1', '::1']);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
-        // Never kept in the session to refill a form after a validation error.
         $exceptions->dontFlash(['security_answer', 'answer']);
 
         $exceptions->shouldRenderJsonWhen(
             fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
         );
 
-        // A form sent from a page left open too long (419) or sent too often (429) goes back to the
-        // form with what the visitor typed and a message, instead of a dead-end error page.
         $exceptions->render(function (HttpExceptionInterface $e, Request $request): ?RedirectResponse {
             $errorField = [
                 'contact.store' => 'form_token',

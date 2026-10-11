@@ -22,15 +22,8 @@ use Carbon\CarbonImmutable;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Storage;
 
-/**
- * Starter website content. Safe to run in production and safe to re-run:
- *   php artisan db:seed --class=SiteContentSeeder --force
- * Existing rows are matched by slug/name and updated, never duplicated.
- * Sample image files are copied to the public disk only when they are missing.
- */
 class SiteContentSeeder extends Seeder
 {
-    /** Placeholder TVs from the first content draft, replaced by the catalogue below. */
     private const LEGACY_PRODUCT_SLUGS = ['43-4k-smart-tv', '55-4k-smart-tv', '65-4k-qled-smart-tv'];
 
     private const SAMPLE_TEAM_NAMES = ['Ramesh Shrestha', 'Sita Karki', 'Bikash Thapa', 'Anjali Gurung'];
@@ -40,7 +33,6 @@ class SiteContentSeeder extends Seeder
         'Sagarmatha Construction', 'Pokhara Dairy Udhyog', 'Nepal Tech Solutions', 'Janakpur Garments', 'Gorkha Logistics',
     ];
 
-    /** Stock pictures from the first content draft, switched off once the real event photos are added. */
     private const SAMPLE_GALLERY_PATHS = [
         'gallery/iso-certificate.jpg', 'gallery/iso-audit.jpg', 'gallery/certificate-stamp.jpg', 'gallery/software-team.jpg',
         'gallery/tv-boardroom.webp', 'gallery/website-devices.webp', 'gallery/iso-document-kit.webp', 'gallery/mobile-app.webp',
@@ -51,7 +43,6 @@ class SiteContentSeeder extends Seeder
         $this->seedIsoStandards();
         $this->seedProducts();
 
-        // Home page sections are starter content: seeded once, then owned by the admin panel.
         if (! HeroSlide::query()->exists()) {
             $this->seedHeroSlides();
         }
@@ -64,7 +55,6 @@ class SiteContentSeeder extends Seeder
             $this->seedFeatures();
         }
 
-        // Real event photos are added once; afterwards the gallery is owned by the admin panel.
         if (! GalleryImage::query()->where('image_path', 'like', 'gallery/event-%')->exists()) {
             $this->seedGallery();
         }
@@ -77,10 +67,6 @@ class SiteContentSeeder extends Seeder
         }
     }
 
-    /**
-     * Sample greetings for the main festivals, scheduled in Nepal time. Festival dates follow
-     * the lunar calendar, so staff should check each date against the official calendar.
-     */
     private function seedFestivalGreetings(): void
     {
         $greetings = [
@@ -109,7 +95,6 @@ class SiteContentSeeder extends Seeder
 
     private function seedIsoStandards(): void
     {
-        // ISO 21001 and ISO 9001 are the main services; the other standards are listed more briefly.
         $standards = [
             [
                 'code' => 'ISO 21001:2018',
@@ -505,16 +490,10 @@ class SiteContentSeeder extends Seeder
         ];
     }
 
-    /**
-     * Replaces the placeholder companies from the first content draft with real clients. The real
-     * clients are added once; afterwards the list is owned by the admin panel.
-     */
     private function seedClients(): void
     {
         Client::query()->whereIn('name', self::SAMPLE_CLIENT_NAMES)->delete();
 
-        // [name, logo in seeders/images/clients, industry, website]. The round badges are too small to
-        // read inside a logo strip, so the name is always printed next to them.
         $clients = [
             ['Devdaha English Boarding High School', 'devdaha-english-boarding-high-school', 'Education', 'https://devdahaebss.edu.np'],
             ['Divya Kunj Academy', 'divya-kunj-academy', 'Education', null],
@@ -657,7 +636,6 @@ class SiteContentSeeder extends Seeder
 
     private function seedGallery(): void
     {
-        // [file in seeders/images/gallery, description shown as the photo's alt text]
         $photos = [
             ['event-mou-basgadhi-united-public-school', 'MoU signed with Basgadhi United Public School, Bardiya'],
             ['event-teachers-workshop-divya-kunj-academy', 'Teachers’ workshop on teaching inspection guidelines at Divya Kunj Academy, Tulsipur, Dang'],
@@ -690,15 +668,10 @@ class SiteContentSeeder extends Seeder
         }
     }
 
-    /**
-     * Replaces the placeholder people from the first content draft with the real team. The real team
-     * is added once; afterwards the list is owned by the admin panel.
-     */
     private function seedTeam(): void
     {
         TeamMember::query()->whereIn('name', self::SAMPLE_TEAM_NAMES)->delete();
 
-        // [name, position, photo in seeders/images/team, short description, message to clients]
         $team = [
             [
                 'Surya KC',
@@ -748,9 +721,6 @@ class SiteContentSeeder extends Seeder
         }
     }
 
-    /**
-     * Copies a bundled sample image to the public disk (once) and returns its storage path.
-     */
     private function publishImage(string $folder, string $name, ?string $targetFolder = null): ?string
     {
         foreach (['webp', 'jpg', 'png', 'svg'] as $extension) {

@@ -3,11 +3,6 @@
 @source '../../../../app/Filament/**/*';
 @source '../../../../resources/views/filament/**/*';
 
-/*
- * Admin panel: the same calm, Apple-like look as the public website.
- * System font (San Francisco on Apple devices, Segoe UI on Windows), soft
- * neutral background, hairline borders instead of heavy shadows.
- */
 :root:root {
     --font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI Variable Text', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 }
@@ -28,7 +23,6 @@
     }
 }
 
-/* Sidebar */
 .fi-sidebar {
     background-color: rgb(255 255 255 / 0.72);
     border-inline-end: 1px solid rgb(0 0 0 / 0.06);
@@ -51,7 +45,6 @@
     transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-/* Top bar */
 .fi-topbar > nav,
 .fi-topbar-ctn > nav {
     background-color: rgb(255 255 255 / 0.72);
@@ -65,12 +58,10 @@
     box-shadow: 0 1px 0 rgb(255 255 255 / 0.06);
 }
 
-/* Page headings */
 .fi-header-heading {
     letter-spacing: -0.022em;
 }
 
-/* Cards: sections, tables and widgets */
 .fi-section:not(.fi-section-not-contained),
 .fi-ta-ctn,
 .fi-wi-stats-overview-stat {
@@ -99,7 +90,6 @@ a.fi-wi-stats-overview-stat:hover {
     letter-spacing: -0.02em;
 }
 
-/* Buttons and inputs: slightly rounder, like macOS controls */
 .fi-btn,
 .fi-input-wrp,
 .fi-select-input,
@@ -111,7 +101,6 @@ a.fi-wi-stats-overview-stat:hover {
     border-radius: 1rem;
 }
 
-/* Ranked lists on the Website visits page */
 .gc-ranked-list {
     display: flex;
     flex-direction: column;
@@ -171,8 +160,6 @@ a.fi-wi-stats-overview-stat:hover {
     white-space: nowrap;
 }
 
-/* Phones: list rows stay one compact line. Row buttons show only their icon (the label stays for
-   screen readers) and wide logos are capped so Edit and Delete never fall off the right edge. */
 @media (width < 48rem) {
     .fi-ta-table .fi-ta-cell .fi-ta-text:not(.fi-inline),
     .fi-ta-table .fi-ta-cell .fi-ta-image:not(.fi-inline) {

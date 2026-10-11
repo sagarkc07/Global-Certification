@@ -24,15 +24,11 @@ use UnitEnum;
  */
 class ContactDetails extends Page
 {
-    /**
-     * Setting keys edited here. Saved values override the defaults in config/site.php.
-     */
     public const FIELDS = [
         'contact_phone', 'contact_mobile', 'whatsapp_number', 'whatsapp_message',
         'contact_email', 'contact_address', 'office_hours',
     ];
 
-    /** Digits with optional +, spaces, dashes and brackets, e.g. "+977 980-1234567". */
     private const PHONE_PATTERN = '/^\+?[0-9][0-9\s\-()]{6,22}$/';
 
     protected static ?string $slug = 'contact-details';
@@ -57,7 +53,6 @@ class ContactDetails extends Page
     {
         $site = app(SiteSettings::class);
 
-        // config/site.php ships dummy numbers such as "+977-1-4XXXXXX"; start those fields empty.
         $this->form->fill(array_combine(self::FIELDS, array_map(
             fn (string $key): string => str_contains($site->string($key), 'XXXX') ? '' : $site->string($key),
             self::FIELDS,

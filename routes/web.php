@@ -13,7 +13,6 @@ use App\Http\Controllers\Site\SeoController;
 use App\Http\Controllers\Site\ThankYouController;
 use Illuminate\Support\Facades\Route;
 
-// Public website (page views are counted for the admin "Website visits" report)
 Route::middleware('track-visits')->group(function () {
     Route::controller(PageController::class)->group(function () {
         Route::get('/', 'home')->name('home');
@@ -42,7 +41,6 @@ Route::middleware('throttle:public-forms')->group(function () {
     Route::post('contact', [ContactMessageController::class, 'store'])->name('contact.store');
 });
 
-// Forgot password, answered with the account's security question instead of an emailed link
 Route::middleware('guest')->controller(SecurityQuestionController::class)->group(function () {
     Route::get('forgot-password/security-question', 'show')->name('password.question');
     Route::middleware('throttle:10,1')->group(function () {
@@ -51,14 +49,10 @@ Route::middleware('guest')->controller(SecurityQuestionController::class)->group
     });
 });
 
-// Signed-in area
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('dashboard', DashboardController::class)->name('dashboard');
 });
 
-// Customer-only pages go inside this group.
-Route::middleware(['auth', 'verified', 'role:customer'])->group(function () {
-    //
-});
+Route::middleware(['auth', 'verified', 'role:customer'])->group(function () {});
 
 require __DIR__.'/settings.php';

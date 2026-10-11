@@ -2,13 +2,11 @@
     <div class="flex flex-col gap-6">
         <x-auth-header :title="__('Forgot your password?')" :description="__('Enter the email address saved on your account. We\'ll email you a link to choose a new password.')" />
 
-        <!-- Session Status -->
         <x-auth-session-status class="text-center" :status="session('status')" />
 
         <form method="POST" action="{{ route('password.email') }}" class="flex flex-col gap-6">
             @csrf
 
-            <!-- Email Address -->
             <flux:input
                 name="email"
                 :label="__('Email address')"

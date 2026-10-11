@@ -131,7 +131,6 @@ class FeaturedStandardsTest extends TestCase
         $this->seed(SiteContentSeeder::class);
         $migration = require database_path(self::MIGRATION);
 
-        // Back to how a site looked before ISO 21001 was added.
         $migration->down();
         $this->assertFalse(IsoStandard::query()->where('slug', 'iso-21001')->exists());
         $this->assertSame(['iso-9001', 'iso-14001'], IsoStandard::query()->visible()->limit(2)->pluck('slug')->all());

@@ -2,15 +2,8 @@
 
 namespace App\Support;
 
-/**
- * Geometry for the animated festival illustrations in resources/views/components/site/festive.
- * Angles are in degrees, 0 pointing up and turning clockwise, like a clock face.
- */
 final class FestiveArt
 {
-    /**
-     * A pointed petal (or leaf, or flame) standing on the origin and pointing up.
-     */
     public static function petal(float $length, float $width): string
     {
         return sprintf(
@@ -20,9 +13,6 @@ final class FestiveArt
         );
     }
 
-    /**
-     * A rounded, heart-shaped petal (hibiscus, rhododendron) standing on the origin.
-     */
     public static function roundPetal(float $length, float $width): string
     {
         return sprintf(
@@ -33,9 +23,6 @@ final class FestiveArt
         );
     }
 
-    /**
-     * A five-pointed star centred on the origin.
-     */
     public static function star(float $outer, float $inner): string
     {
         $points = [];
@@ -59,8 +46,6 @@ final class FestiveArt
     }
 
     /**
-     * Evenly spaced points on a string hung between two points at the same height, sagging by $droop.
-     *
      * @return list<array{x: float, y: float}>
      */
     public static function along(float $x1, float $x2, float $y, float $droop, int $count): array
@@ -76,8 +61,6 @@ final class FestiveArt
     }
 
     /**
-     * Rays around the origin, from $from to $to away from the centre.
-     *
      * @return list<array{x1: float, y1: float, x2: float, y2: float}>
      */
     public static function rays(int $count, float $from, float $to): array

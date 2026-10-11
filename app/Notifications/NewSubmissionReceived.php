@@ -49,10 +49,6 @@ class NewSubmissionReceived extends Notification
         return $mail->salutation(__('Reply to this email to respond to the customer directly.'));
     }
 
-    /**
-     * Visitor text on one line, with Markdown characters escaped so it can't turn into
-     * links or images (e.g. a disguised phishing link) in the email staff receive.
-     */
     private static function plainText(string $value): string
     {
         return preg_replace('/([\\\\`*_\[\]()!#|~{}])/', '\\\\$1', str_replace(["\r\n", "\r", "\n"], ' ', $value)) ?? '';

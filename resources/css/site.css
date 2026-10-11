@@ -1,7 +1,3 @@
-/*
- * Public website styles. Kept separate from app.css (Flux/dashboard) so visitors
- * download only what the marketing pages use. Written mobile-first.
- */
 @import 'tailwindcss' source(none);
 
 @source '../views/layouts/site.blade.php';
@@ -11,8 +7,6 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Apple devices use their built-in San Francisco font and never download this file.
-   Windows and Android get Inter, which is drawn to look like San Francisco. */
 @font-face {
     font-family: 'Inter';
     font-style: normal;
@@ -91,7 +85,6 @@
 }
 
 @layer components {
-    /* Layout */
     .container-site {
         @apply mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8;
     }
@@ -108,7 +101,6 @@
         @apply border-black/[0.08];
     }
 
-    /* Type */
     .label {
         @apply inline-flex items-center gap-2 text-[12px] font-semibold tracking-[0.06em] text-accent-600 uppercase;
     }
@@ -141,7 +133,6 @@
         @apply space-y-4 text-[15px] leading-relaxed text-[#424245] sm:text-[16px];
     }
 
-    /* Buttons */
     .btn {
         @apply inline-flex h-11 items-center justify-center gap-2 rounded-[10px] px-5 text-[15px] font-medium whitespace-nowrap transition-[background-color,box-shadow,color] duration-200 select-none disabled:pointer-events-none disabled:opacity-60;
     }
@@ -195,7 +186,6 @@
         @apply translate-x-0.5;
     }
 
-    /* Surfaces */
     .card {
         @apply rounded-2xl bg-white ring-1 ring-black/[0.07];
     }
@@ -212,7 +202,6 @@
         @apply inline-flex items-center gap-1.5 rounded-md bg-black/[0.05] px-2 py-0.5 text-xs font-medium text-[#424245];
     }
 
-    /* Plain icon tile: quiet grey square with a line icon. */
     .app-icon {
         @apply inline-flex size-10 shrink-0 items-center justify-center rounded-[10px] bg-paper text-ink/70 ring-1 ring-black/[0.06];
     }
@@ -221,7 +210,6 @@
         @apply inline-flex shrink-0 items-center justify-center rounded-[10px] bg-paper font-semibold text-ink/60 ring-1 ring-black/[0.06];
     }
 
-    /* macOS window frame for screenshots */
     .window {
         @apply overflow-hidden rounded-xl bg-white shadow-lift ring-1 ring-black/[0.06];
     }
@@ -234,7 +222,6 @@
         @apply size-2.5 rounded-full;
     }
 
-    /* Horizontal swipe row on phones; becomes a grid from the given breakpoint in markup. */
     .swipe-row {
         @apply -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-4 px-4 pb-1 sm:-mx-6 sm:scroll-px-6 sm:px-6;
         scrollbar-width: none;
@@ -248,7 +235,6 @@
         @apply shrink-0 snap-start;
     }
 
-    /* Header */
     .site-header {
         @apply sticky top-0 z-50 border-b border-black/[0.08] bg-white shadow-[0_1px_3px_rgb(0_0_0/0.05)] transition-shadow duration-300;
     }
@@ -323,8 +309,6 @@
         @apply transition-colors hover:text-ink;
     }
 
-    /* Tabs (underline style) */
-    /* Scrolls sideways on narrow phones; the baseline is an inset shadow so the active underline isn't clipped. */
     .tab-list {
         @apply flex gap-6 overflow-x-auto shadow-[inset_0_-1px_0_rgb(0_0_0/0.08)];
         scrollbar-width: none;
@@ -338,7 +322,6 @@
         @apply shrink-0 border-b-2 border-transparent pb-3 text-[15px] font-medium whitespace-nowrap text-mute transition-colors duration-200 hover:text-ink aria-selected:border-accent-500 aria-selected:text-ink aria-[current=page]:border-accent-500 aria-[current=page]:text-ink;
     }
 
-    /* Forms */
     .field-label {
         @apply mb-1.5 block text-[13px] font-medium text-ink;
     }
@@ -370,7 +353,6 @@
         @apply size-[18px] shrink-0 cursor-pointer rounded-[5px] accent-accent-500;
     }
 
-    /* Filter option row: whole row is clickable and highlights when checked. */
     .facet-option {
         @apply flex cursor-pointer items-center gap-3 rounded-lg px-2 py-2 text-[15px] text-[#424245] transition-colors hover:bg-black/[0.04] has-[:checked]:font-medium has-[:checked]:text-ink lg:py-1.5 lg:text-[14px];
     }
@@ -383,8 +365,6 @@
         @apply inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-lg bg-white px-3 text-[13px] font-medium text-ink ring-1 ring-black/[0.12] transition-colors duration-200 ring-inset hover:ring-black/25 has-[:checked]:bg-ink has-[:checked]:text-white has-[:checked]:ring-ink has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-accent-500;
     }
 }
-
-/* ---------- Motion: kept subtle, desktop only for scroll reveals ---------- */
 
 @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
     .js [data-reveal] {
@@ -417,7 +397,6 @@
     background: #fff;
 }
 
-/* Hero carousel: a plain cross-fade, no zooming or re-animating text. */
 .hero-slide {
     opacity: 0;
     visibility: hidden;
@@ -432,8 +411,6 @@
     transition: opacity 0.8s ease;
 }
 
-/* Slides sharing one grid cell, so the stack is as tall as the tallest slide.
-   Without JavaScript every slide is listed one under another. */
 .fade-stack {
     display: grid;
     gap: 0.75rem;
@@ -479,7 +456,6 @@ html:not(.js) [data-carousel-controls] {
     }
 }
 
-/* Thin Dhaka-weave strip (the pattern of the Nepali topi), used as an accent edge. */
 .dhaka-band {
     height: 6px;
     background-color: #b4202e;
@@ -488,7 +464,6 @@ html:not(.js) [data-carousel-controls] {
     background-repeat: repeat-x;
 }
 
-/* Gallery: a swipeable strip; site.js loops it and tilts the cards like the inside of a cylinder. */
 .gallery-3d-track {
     display: flex;
     gap: 0.875rem;
@@ -502,7 +477,6 @@ html:not(.js) [data-carousel-controls] {
     display: none;
 }
 
-/* Cards share a height and take their width from each photo's own shape (set inline), so nothing is cropped. */
 .gallery-3d-card {
     flex: none;
     height: 11rem;
@@ -533,7 +507,6 @@ html:not(.js) [data-carousel-controls] {
     }
 }
 
-/* Tabs: every panel is visible without JavaScript. */
 .js [data-tab-panel]:not(.is-active) {
     display: none;
 }
@@ -542,7 +515,6 @@ html:not(.js) [data-tablist] {
     display: none;
 }
 
-/* Logo marquee: pauses on hover/focus. */
 .marquee {
     mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
 }
@@ -564,7 +536,6 @@ html:not(.js) [data-tablist] {
     }
 }
 
-/* Native dialog: a bottom sheet on phones, a centred card on larger screens. */
 dialog.sheet {
     margin: auto auto 0;
     max-height: 92dvh;
@@ -610,10 +581,6 @@ dialog.sheet::backdrop {
     }
 }
 
-/*
- * Festival greeting (resources/js/festive.js). The wrapper is not positioned, so the backdrop,
- * the effects canvas and the text stack as three fixed layers above the whole page.
- */
 .festive[hidden] {
     display: none;
 }
@@ -699,11 +666,6 @@ dialog.sheet::backdrop {
     color: rgb(255 255 255 / 0.85);
 }
 
-/*
- * The greeting card. Its illustration (a scene) fills the card or its top half, and the Nepali
- * title sits in the space the illustration leaves for it (--body-top, --body-bottom). Sizes inside
- * the card use cqi (1% of the card's width), so the whole card scales as one picture.
- */
 @font-face {
     font-family: 'Yatra One';
     font-style: normal;
@@ -761,7 +723,6 @@ dialog.sheet::backdrop {
     height: 100%;
 }
 
-/* Half-card scenes fade into the card colour below them. */
 .festive-card > .festive-scene:not(.festive-scene--full) {
     mask-image: linear-gradient(#000 78%, transparent);
 }
@@ -831,7 +792,6 @@ dialog.sheet::backdrop {
     -webkit-box-orient: vertical;
 }
 
-/* Dashain: red brush lettering in the sky under the ping, the last word white with a red edge. */
 .festive-card--dashain {
     --card-bg: #ffb13f;
     --title-font: 'Yatra One', var(--nepali);
@@ -865,7 +825,6 @@ dialog.sheet::backdrop {
         0 0.12em 0 #7a0c12;
 }
 
-/* Tihar: gold lettering between gold scrollwork, above Laxmi Mata. */
 .festive-card--tihar {
     --card-bg: #b10d13;
     --title-fit: 160cqi;
@@ -994,12 +953,6 @@ dialog.sheet::backdrop {
     }
 }
 
-/*
- * Festival illustrations (resources/views/components/site/festive/scenes). Each moving part has
- * one fs-* class; its position is set on a parent <g>, because a CSS transform replaces the
- * element's own transform attribute. Only the moving parts use transform-box: fill-box, as it
- * also changes the pivot of every transform="rotate(...)" attribute.
- */
 .festive-scene :is(.fs-flame, .fs-glow, .fs-sway, .fs-swing, .fs-spin, .fs-spin-slow, .fs-pulse, .fs-float, .fs-wave, .fs-flutter, .fs-twinkle, .fs-bloom, .fs-rise, .fs-burst, .fs-ember, .fs-fly, .fs-snow, .fs-coin, .fs-bokeh) {
     transform-box: fill-box;
 }
@@ -1024,7 +977,6 @@ dialog.sheet::backdrop {
 .festive-scene .fs-fly { animation: fs-fly 16s linear infinite both; }
 .festive-scene .fs-snow { animation: fs-snow 7s linear infinite both; }
 
-/* These turn around a fixed point of the drawing rather than their own centre. */
 .festive-scene .fs-hang { transform-box: view-box; transform-origin: 200px 46px; animation: fs-sway 3.2s ease-in-out infinite; }
 .festive-scene .fs-jhula { transform-box: view-box; transform-origin: 326px -10px; animation: fs-jhula 4.4s ease-in-out infinite; }
 .festive-scene .fs-ping { transform-box: view-box; transform-origin: 134px 104px; animation: fs-ping 1.9s ease-in-out infinite alternate both; }
@@ -1067,7 +1019,6 @@ dialog.sheet::backdrop {
     }
 }
 
-/* Mobile navigation */
 [data-menu]:not([hidden]) {
     animation: menu-in 0.2s ease;
 }
@@ -1079,7 +1030,6 @@ dialog.sheet::backdrop {
     }
 }
 
-/* Product filters open as a bottom sheet on phones (toggled by the #filters-toggle checkbox). */
 @media (max-width: 1023px) {
     .filter-sheet {
         position: fixed;
@@ -1132,14 +1082,12 @@ dialog.sheet::backdrop {
     }
 }
 
-/* Product pages pin the price and order buttons to the bottom of the screen on phones. */
 @media (max-width: 1023px) {
     body:has(.buy-bar) {
         padding-bottom: calc(68px + env(safe-area-inset-bottom));
     }
 }
 
-/* FAQ accordion */
 .faq summary {
     list-style: none;
 }

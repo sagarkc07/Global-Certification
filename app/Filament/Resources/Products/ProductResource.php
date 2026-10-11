@@ -57,7 +57,6 @@ class ProductResource extends Resource
 
     protected static ?string $recordTitleAttribute = 'name';
 
-    // Admin URLs use the id, so editing the slug never breaks the page being edited.
     protected static ?string $recordRouteKeyName = 'id';
 
     /**
@@ -203,7 +202,6 @@ class ProductResource extends Resource
         return $table
             ->reorderable('sort_order')
             ->defaultSort('sort_order')
-            // New products go to the end of the list, so the whole catalogue fits on one page.
             ->paginated([25, 50, 100, 'all'])
             ->defaultPaginationPageOption(50)
             ->modifyQueryUsing(fn ($query) => $query->with('category'))
@@ -311,7 +309,6 @@ class ProductResource extends Resource
         return [
             'index' => ListProducts::route('/'),
             'create' => CreateProduct::route('/create'),
-            // `:id` makes links built from a product use its id (the public site uses the slug).
             'edit' => EditProduct::route('/{record:id}/edit'),
         ];
     }

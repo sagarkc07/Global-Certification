@@ -4,10 +4,6 @@ namespace App\Support;
 
 use App\Models\IsoStandard;
 
-/**
- * Plain-language guide content for each ISO standard page: who needs it and common questions.
- * Keyed by the standard's slug; unknown standards get a general guide.
- */
 final class StandardGuide
 {
     /**

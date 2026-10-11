@@ -1,4 +1,3 @@
-{{-- Any other occasion: a glowing star over two diyos, under a marigold garland. --}}
 @use('App\Support\FestiveArt')
 <svg class="festive-scene festive-scene--celebration" viewBox="0 0 400 250" aria-hidden="true" focusable="false">
     <x-site.festive.defs/>

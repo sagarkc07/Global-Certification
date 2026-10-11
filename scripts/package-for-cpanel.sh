@@ -1,10 +1,4 @@
 #!/usr/bin/env bash
-#
-# Builds a production-ready zip for Babal.Host (cPanel shared hosting).
-# Usage: composer deploy:package   (or: bash scripts/package-for-cpanel.sh)
-#
-# The zip contains vendor/ (no dev packages) and compiled assets in public/build,
-# so the server never needs to run composer or npm.
 
 set -euo pipefail
 
@@ -67,7 +61,6 @@ rsync -a \
 step "Installing production PHP dependencies (no dev packages)"
 (
     cd "$BUILD_DIR"
-    # Scripts must run so bootstrap/cache/packages.php is regenerated without dev-only providers.
     composer install --no-dev --optimize-autoloader --no-interaction --no-progress
 )
 

@@ -10,9 +10,6 @@ new class extends Component {
 
     public string $password = '';
 
-    /**
-     * Delete the currently authenticated user.
-     */
     public function deleteUser(Logout $logout): void
     {
         abort_if(Auth::user()?->isAdmin(), 403);

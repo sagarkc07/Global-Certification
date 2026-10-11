@@ -9,10 +9,6 @@ use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\Response;
 use Throwable;
 
-/**
- * Counts views of public pages for the admin "Website visits" report. No cookies, no stored IP
- * addresses. Runs after the response has been sent, so it never slows a page down.
- */
 class RecordPageView
 {
     private const BOT_PATTERN = '/bot|crawl|spider|slurp|scan|fetch|preview|monitor|uptime|pingdom|lighthouse|headless|curl|wget|python|java\/|okhttp|go-http|axios|facebookexternalhit|whatsapp|telegram/i';
@@ -58,9 +54,6 @@ class RecordPageView
             && preg_match(self::BOT_PATTERN, $userAgent) !== 1;
     }
 
-    /**
-     * Browsers may load pages in advance that the visitor never opens.
-     */
     private function isPrefetch(Request $request): bool
     {
         $purpose = $request->headers->get('Sec-Purpose') ?? $request->headers->get('Purpose');

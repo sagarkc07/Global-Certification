@@ -15,8 +15,6 @@ enum SubmissionStatus: string implements HasColor, HasLabel
     case Cancelled = 'cancelled';
 
     /**
-     * Being worked on: the customer has been contacted but the request isn't finished.
-     *
      * @return array<int, self>
      */
     public static function inProgress(): array

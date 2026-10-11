@@ -6,10 +6,6 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * MySQL's native JSON type re-sorts object keys, which scrambles the order admins
-     * give specifications in. A text column stores the JSON exactly as written.
-     */
     public function up(): void
     {
         Schema::table('products', function (Blueprint $table) {

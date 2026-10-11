@@ -69,7 +69,6 @@ class FestivalGreetingTest extends TestCase
         $this->assertSame('बडा दशैं २०८३ को शुभकामना', $dashain['greeting_ne']);
         $this->assertArrayNotHasKey('heading', $dashain);
 
-        // Shown from just before 1 Baisakh, so it names the year about to begin.
         $newYear = FestivalTheme::NepaliNewYear->suggestedText(CarbonImmutable::parse('2027-04-12 06:00', 'Asia/Kathmandu'));
         $this->assertSame('नयाँ वर्ष २०८४ को शुभकामना', $newYear['greeting_ne']);
 
@@ -199,7 +198,6 @@ class FestivalGreetingTest extends TestCase
         $this->assertSame(FestivalTheme::Celebration, $greeting->theme);
         $this->assertSame('हाम्रो कार्यालय बैशाख १ गते बन्द रहनेछ', $greeting->message);
         $this->assertNull($greeting->heading);
-        // Entered in Nepal time (UTC+5:45), stored in UTC.
         $this->assertSame('2027-04-13 00:15:00', $greeting->starts_at->utc()->format('Y-m-d H:i:s'));
 
         Livewire::test(ListFestivalGreetings::class)->assertCanSeeTableRecords([$greeting]);
