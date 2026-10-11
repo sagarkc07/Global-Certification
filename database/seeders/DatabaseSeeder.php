@@ -20,14 +20,22 @@ class DatabaseSeeder extends Seeder
             throw new RuntimeException('Demo seeders must never run in production. Use `php artisan app:create-admin` instead.');
         }
 
-        User::factory()->admin()->create([
-            'name' => 'Admin User',
-            'email' => 'admin@example.com',
-        ]);
+        if (! User::query()->where('email', 'admin@example.com')->exists()) {
+            User::factory()->admin()->create([
+                'name' => 'Admin User',
+                'username' => 'demo-admin',
+                'email' => 'admin@example.com',
+            ]);
+        }
 
-        User::factory()->create([
-            'name' => 'Customer User',
-            'email' => 'customer@example.com',
-        ]);
+        if (! User::query()->where('email', 'customer@example.com')->exists()) {
+            User::factory()->create([
+                'name' => 'Customer User',
+                'username' => 'demo-customer',
+                'email' => 'customer@example.com',
+            ]);
+        }
+
+        $this->call(SiteContentSeeder::class);
     }
 }

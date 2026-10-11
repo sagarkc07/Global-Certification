@@ -72,6 +72,20 @@ class ProfileUpdateTest extends TestCase
         $this->assertFalse(auth()->check());
     }
 
+    public function test_admins_cannot_delete_their_own_account_from_settings(): void
+    {
+        $admin = User::factory()->admin()->create();
+
+        $this->actingAs($admin)->get(route('profile.edit'))->assertOk()->assertDontSee('Delete account');
+
+        Livewire::test('pages::settings.delete-user-modal')
+            ->set('password', 'password')
+            ->call('deleteUser')
+            ->assertForbidden();
+
+        $this->assertNotNull($admin->fresh());
+    }
+
     public function test_correct_password_must_be_provided_to_delete_account(): void
     {
         $user = User::factory()->create();

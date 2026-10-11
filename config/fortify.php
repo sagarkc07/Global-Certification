@@ -45,7 +45,8 @@ return [
     |
     */
 
-    'username' => 'email',
+    // The login form's single field accepts a username or an email (see FortifyServiceProvider).
+    'username' => 'username',
 
     'email' => 'email',
 
@@ -87,6 +88,13 @@ return [
     */
 
     'prefix' => '',
+
+    /*
+    | Only staff sign in (customers never need an account), so the login page lives under /admin.
+    */
+    'paths' => [
+        'login' => 'admin/login',
+    ],
 
     'domain' => null,
 
@@ -160,8 +168,8 @@ return [
     |
     */
 
+    // No public registration: admins add staff accounts from the admin panel's Users page.
     'features' => [
-        Features::registration(),
         Features::resetPasswords(),
         Features::emailVerification(),
         Features::twoFactorAuthentication([

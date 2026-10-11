@@ -10,6 +10,10 @@ export default defineConfig({
                 'resources/css/app.css',
                 'resources/js/app.js',
                 'resources/js/passkeys.js',
+                'resources/css/site.css',
+                'resources/js/site.js',
+                'resources/css/filament/admin/theme.css',
+                'resources/js/admin-app.js',
             ],
             refresh: true,
             fonts: [

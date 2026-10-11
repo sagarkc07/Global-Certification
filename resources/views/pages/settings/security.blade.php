@@ -20,6 +20,12 @@ new #[Title('Security settings')] class extends Component {
     public string $password = '';
     public string $password_confirmation = '';
 
+    public string $security_question = '';
+    public string $security_answer = '';
+
+    #[Locked]
+    public bool $hasSecurityQuestion = false;
+
     public bool $canManageTwoFactor;
 
     public bool $twoFactorEnabled;
@@ -45,6 +51,9 @@ new #[Title('Security settings')] class extends Component {
      */
     public function mount(DisableTwoFactorAuthentication $disableTwoFactorAuthentication): void
     {
+        $this->hasSecurityQuestion = auth()->user()->hasSecurityQuestion();
+        $this->security_question = auth()->user()->security_question ?: \App\Models\User::DEFAULT_SECURITY_QUESTION;
+
         $this->canManageTwoFactor = Features::canManageTwoFactorAuthentication();
 
         if ($this->canManageTwoFactor) {
@@ -86,6 +95,24 @@ new #[Title('Security settings')] class extends Component {
         $this->reset('current_password', 'password', 'password_confirmation');
 
         Flux::toast(variant: 'success', text: __('Password updated.'));
+    }
+
+    /**
+     * Set the question used to reset a forgotten password without email. The answer is stored hashed.
+     */
+    public function saveSecurityQuestion(): void
+    {
+        $validated = $this->validate([
+            'security_question' => ['required', 'string', 'min:10', 'max:255'],
+            'security_answer' => ['required', 'string', 'min:2', 'max:255'],
+        ]);
+
+        auth()->user()->setSecurityQuestion($validated['security_question'], $validated['security_answer']);
+
+        $this->reset('security_answer');
+        $this->hasSecurityQuestion = true;
+
+        Flux::toast(variant: 'success', text: __('Security question saved.'));
     }
 
     /**
@@ -206,6 +233,32 @@ new #[Title('Security settings')] class extends Component {
                 </flux:button>
             </div>
         </form>
+
+        <section class="mt-12">
+            <flux:heading>{{ __('Security question') }}</flux:heading>
+            <flux:subheading>
+                {{ $hasSecurityQuestion
+                    ? __('Set. If you forget your password, you can answer it on the sign-in page to choose a new one.')
+                    : __('Not set yet. Add one so you can reset a forgotten password without email.') }}
+            </flux:subheading>
+
+            <form wire:submit="saveSecurityQuestion" class="mt-6 space-y-6">
+                <flux:input wire:model="security_question" :label="__('Question')" type="text" required />
+                <flux:input
+                    wire:model="security_answer"
+                    :label="$hasSecurityQuestion ? __('New answer') : __('Answer')"
+                    :description:trailing="__('Capital letters and extra spaces are ignored. The answer is stored scrambled, like your password.')"
+                    type="password"
+                    required
+                    autocomplete="off"
+                    viewable
+                />
+
+                <flux:button variant="primary" type="submit" data-test="save-security-question-button">
+                    {{ $hasSecurityQuestion ? __('Update security question') : __('Save security question') }}
+                </flux:button>
+            </form>
+        </section>
 
         @if ($canManageTwoFactor)
             <section class="mt-12">

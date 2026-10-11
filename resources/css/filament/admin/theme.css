@@ -1,0 +1,224 @@
+@import '../../../../vendor/filament/filament/resources/css/theme.css';
+
+@source '../../../../app/Filament/**/*';
+@source '../../../../resources/views/filament/**/*';
+
+/*
+ * Admin panel: the same calm, Apple-like look as the public website.
+ * System font (San Francisco on Apple devices, Segoe UI on Windows), soft
+ * neutral background, hairline borders instead of heavy shadows.
+ */
+:root:root {
+    --font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI Variable Text', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+@layer base {
+    html.fi {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        text-rendering: optimizeLegibility;
+    }
+
+    .fi-body {
+        background-color: #f5f5f7;
+    }
+
+    .dark .fi-body {
+        background-color: var(--gray-950);
+    }
+}
+
+/* Sidebar */
+.fi-sidebar {
+    background-color: rgb(255 255 255 / 0.72);
+    border-inline-end: 1px solid rgb(0 0 0 / 0.06);
+    backdrop-filter: saturate(180%) blur(20px);
+}
+
+.dark .fi-sidebar {
+    background-color: rgb(24 24 27 / 0.72);
+    border-color: rgb(255 255 255 / 0.06);
+}
+
+.fi-sidebar-group-label {
+    font-size: 0.6875rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.fi-sidebar-item-btn {
+    border-radius: 0.5rem;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+/* Top bar */
+.fi-topbar > nav,
+.fi-topbar-ctn > nav {
+    background-color: rgb(255 255 255 / 0.72);
+    backdrop-filter: saturate(180%) blur(20px);
+    box-shadow: 0 1px 0 rgb(0 0 0 / 0.06);
+}
+
+.dark .fi-topbar > nav,
+.dark .fi-topbar-ctn > nav {
+    background-color: rgb(24 24 27 / 0.72);
+    box-shadow: 0 1px 0 rgb(255 255 255 / 0.06);
+}
+
+/* Page headings */
+.fi-header-heading {
+    letter-spacing: -0.022em;
+}
+
+/* Cards: sections, tables and widgets */
+.fi-section:not(.fi-section-not-contained),
+.fi-ta-ctn,
+.fi-wi-stats-overview-stat {
+    border-radius: 0.875rem;
+    box-shadow:
+        0 0 0 1px rgb(0 0 0 / 0.05),
+        0 1px 2px rgb(0 0 0 / 0.03),
+        0 4px 14px -8px rgb(0 0 0 / 0.08);
+    transition: box-shadow 0.2s ease;
+}
+
+.dark .fi-section:not(.fi-section-not-contained),
+.dark .fi-ta-ctn,
+.dark .fi-wi-stats-overview-stat {
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.08);
+}
+
+a.fi-wi-stats-overview-stat:hover {
+    box-shadow:
+        0 0 0 1px rgb(0 0 0 / 0.06),
+        0 2px 6px rgb(0 0 0 / 0.04),
+        0 14px 30px -14px rgb(0 0 0 / 0.16);
+}
+
+.fi-wi-stats-overview-stat-value {
+    letter-spacing: -0.02em;
+}
+
+/* Buttons and inputs: slightly rounder, like macOS controls */
+.fi-btn,
+.fi-input-wrp,
+.fi-select-input,
+.fi-dropdown-panel {
+    border-radius: 0.625rem;
+}
+
+.fi-modal-window {
+    border-radius: 1rem;
+}
+
+/* Ranked lists on the Website visits page */
+.gc-ranked-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+}
+
+.gc-ranked-row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 2.125rem;
+    padding: 0.375rem 0.625rem;
+    font-size: 0.875rem;
+}
+
+.gc-ranked-bar {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    border-radius: 0.5rem;
+    background-color: var(--primary-50);
+    transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dark .gc-ranked-bar {
+    background-color: color-mix(in oklab, var(--primary-500) 15%, transparent);
+}
+
+.gc-ranked-label {
+    position: relative;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--gray-950);
+}
+
+.dark .gc-ranked-label {
+    color: var(--gray-100);
+}
+
+.gc-ranked-value {
+    position: relative;
+    flex-shrink: 0;
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+    color: var(--gray-600);
+}
+
+.dark .gc-ranked-value {
+    color: var(--gray-300);
+}
+
+.fi-fo-toggle-buttons.fi-btn-group .fi-btn {
+    white-space: nowrap;
+}
+
+/* Phones: list rows stay one compact line. Row buttons show only their icon (the label stays for
+   screen readers) and wide logos are capped so Edit and Delete never fall off the right edge. */
+@media (width < 48rem) {
+    .fi-ta-table .fi-ta-cell .fi-ta-text:not(.fi-inline),
+    .fi-ta-table .fi-ta-cell .fi-ta-image:not(.fi-inline) {
+        padding-inline: 0.5rem;
+    }
+
+    .fi-ta-table tr > .fi-ta-selection-cell {
+        padding-inline: 0.875rem 0.25rem;
+    }
+
+    .fi-ta-table tbody .fi-ta-cell:has(.fi-ta-actions) {
+        padding-inline: 0.25rem 0.625rem;
+    }
+
+    .fi-ta-actions {
+        gap: 0.125rem;
+    }
+
+    .fi-ta-actions .fi-ac-link-action {
+        position: relative;
+        padding: 0.375rem;
+    }
+
+    .fi-ta-actions .fi-ac-link-action > .fi-icon {
+        width: 1.25rem;
+        height: 1.25rem;
+    }
+
+    .fi-ta-actions .fi-link-label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    .fi-ta-image img {
+        max-width: 4.5rem;
+        object-fit: contain;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gc-ranked-bar,
+    .fi-sidebar-item-btn {
+        transition: none;
+    }
+}

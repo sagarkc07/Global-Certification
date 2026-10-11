@@ -23,3 +23,12 @@
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteRule ^ index.php [L]
 </IfModule>
+
+# Files served directly by Apache (uploads, built assets) never pass through Laravel's headers.
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    # Uploaded SVG logos are images only; block any script inside them if opened directly.
+    <FilesMatch "\.svgz?$">
+        Header set Content-Security-Policy "default-src 'none'; style-src 'unsafe-inline'; img-src data:; sandbox"
+    </FilesMatch>
+</IfModule>

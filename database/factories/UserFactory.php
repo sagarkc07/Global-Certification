@@ -27,6 +27,7 @@ class UserFactory extends Factory
     {
         return [
             'name' => fake()->name(),
+            'username' => fake()->unique()->bothify('user_####??'),
             'email' => fake()->unique()->safeEmail(),
             'role' => UserRole::Customer,
             'email_verified_at' => now(),

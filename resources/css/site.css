@@ -1,0 +1,1176 @@
+/*
+ * Public website styles. Kept separate from app.css (Flux/dashboard) so visitors
+ * download only what the marketing pages use. Written mobile-first.
+ */
+@import 'tailwindcss' source(none);
+
+@source '../views/layouts/site.blade.php';
+@source '../views/site';
+@source '../views/components/site';
+@source '../js/site.js';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Apple devices use their built-in San Francisco font and never download this file.
+   Windows and Android get Inter, which is drawn to look like San Francisco. */
+@font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url('../fonts/inter/inter-latin-wght-normal.woff2') format('woff2');
+}
+
+@theme {
+    --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Segoe UI Variable Text', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Segoe UI Variable Display', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+    --color-navy-50: #f1f4f9;
+    --color-navy-100: #e0e7f1;
+    --color-navy-200: #c2d0e3;
+    --color-navy-300: #94abca;
+    --color-navy-400: #6482ab;
+    --color-navy-500: #44638e;
+    --color-navy-600: #334d73;
+    --color-navy-700: #263c5c;
+    --color-navy-800: #182a45;
+    --color-navy-900: #0f1d33;
+    --color-navy-950: #0a1426;
+
+    --color-accent-50: #eef5ff;
+    --color-accent-100: #d9e9ff;
+    --color-accent-400: #3b93ff;
+    --color-accent-500: #0071e3;
+    --color-accent-600: #0062c4;
+    --color-accent-700: #004f9e;
+
+    --color-gold-300: #e6cb83;
+    --color-gold-400: #d4ad4f;
+    --color-gold-500: #b8913a;
+
+    --color-ink: #1d1d1f;
+    --color-mute: #6e6e73;
+    --color-paper: #f5f5f7;
+
+    --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.04), 0 4px 14px -6px rgb(0 0 0 / 0.08);
+    --shadow-lift: 0 2px 6px rgb(0 0 0 / 0.04), 0 16px 36px -14px rgb(0 0 0 / 0.18);
+    --shadow-menu: 0 0 0 1px rgb(0 0 0 / 0.06), 0 18px 40px -12px rgb(0 0 0 / 0.22);
+
+    --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-out-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+@layer base {
+    html {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        -webkit-tap-highlight-color: transparent;
+        text-rendering: optimizeLegibility;
+        scroll-padding-top: 4.5rem;
+    }
+
+    body {
+        @apply bg-white font-sans text-[15px] text-ink;
+        font-feature-settings: 'kern', 'liga';
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+        font-family: var(--font-display);
+    }
+
+    ::selection {
+        @apply bg-accent-500/20 text-ink;
+    }
+
+    :focus-visible {
+        @apply rounded-[6px] outline-2 outline-offset-2 outline-accent-500;
+    }
+}
+
+@layer components {
+    /* Layout */
+    .container-site {
+        @apply mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8;
+    }
+
+    .section {
+        @apply py-10 sm:py-14 lg:py-20;
+    }
+
+    .section-alt {
+        @apply bg-paper;
+    }
+
+    .hairline {
+        @apply border-black/[0.08];
+    }
+
+    /* Type */
+    .label {
+        @apply inline-flex items-center gap-2 text-[12px] font-semibold tracking-[0.06em] text-accent-600 uppercase;
+    }
+
+    .display {
+        @apply text-[1.85rem] leading-[1.1] font-semibold tracking-[-0.025em] text-balance sm:text-[2.6rem] lg:text-[3.3rem];
+    }
+
+    .heading-xl {
+        @apply text-[1.75rem] leading-[1.12] font-semibold tracking-[-0.025em] text-balance sm:text-[2.3rem] lg:text-[2.75rem];
+    }
+
+    .heading-lg {
+        @apply text-[1.45rem] leading-[1.18] font-semibold tracking-[-0.022em] text-balance sm:text-[1.9rem] lg:text-[2.25rem];
+    }
+
+    .heading-md {
+        @apply text-[1.0625rem] leading-snug font-semibold tracking-[-0.012em] sm:text-lg;
+    }
+
+    .lead {
+        @apply text-[15px] leading-relaxed text-pretty text-mute sm:text-[17px];
+    }
+
+    .muted {
+        @apply text-mute;
+    }
+
+    .prose-site {
+        @apply space-y-4 text-[15px] leading-relaxed text-[#424245] sm:text-[16px];
+    }
+
+    /* Buttons */
+    .btn {
+        @apply inline-flex h-11 items-center justify-center gap-2 rounded-[10px] px-5 text-[15px] font-medium whitespace-nowrap transition-[background-color,box-shadow,color] duration-200 select-none disabled:pointer-events-none disabled:opacity-60;
+    }
+
+    .btn-sm {
+        @apply h-9 rounded-lg px-3.5 text-[14px];
+    }
+
+    .btn-lg {
+        @apply h-12 px-6;
+    }
+
+    .btn-primary {
+        @apply bg-accent-500 text-white shadow-[0_1px_2px_rgb(0_0_0/0.12)] hover:bg-accent-600;
+    }
+
+    .btn-dark {
+        @apply bg-ink text-white hover:bg-black;
+    }
+
+    .btn-secondary {
+        @apply bg-white text-ink ring-1 ring-black/[0.12] ring-inset hover:bg-paper;
+    }
+
+    .btn-ghost {
+        @apply text-ink hover:bg-black/[0.05];
+    }
+
+    .btn-light {
+        @apply bg-white text-ink hover:bg-white/90;
+    }
+
+    .btn-glass {
+        @apply bg-white/15 text-white ring-1 ring-white/40 backdrop-blur-sm ring-inset hover:bg-white/25;
+    }
+
+    .btn-icon {
+        @apply inline-flex size-10 shrink-0 items-center justify-center rounded-lg transition-colors duration-200;
+    }
+
+    .link-arrow {
+        @apply inline-flex items-center gap-1 text-[14px] font-medium text-accent-600 hover:text-accent-700 sm:text-[15px];
+    }
+
+    .link-arrow svg {
+        @apply transition-transform duration-300;
+    }
+
+    .link-arrow:hover svg,
+    .group:hover .link-arrow svg {
+        @apply translate-x-0.5;
+    }
+
+    /* Surfaces */
+    .card {
+        @apply rounded-2xl bg-white ring-1 ring-black/[0.07];
+    }
+
+    .card-hover {
+        @apply transition-shadow duration-300 hover:shadow-lift;
+    }
+
+    .panel {
+        @apply rounded-2xl bg-white ring-1 ring-black/[0.07];
+    }
+
+    .badge {
+        @apply inline-flex items-center gap-1.5 rounded-md bg-black/[0.05] px-2 py-0.5 text-xs font-medium text-[#424245];
+    }
+
+    /* Plain icon tile: quiet grey square with a line icon. */
+    .app-icon {
+        @apply inline-flex size-10 shrink-0 items-center justify-center rounded-[10px] bg-paper text-ink/70 ring-1 ring-black/[0.06];
+    }
+
+    .monogram {
+        @apply inline-flex shrink-0 items-center justify-center rounded-[10px] bg-paper font-semibold text-ink/60 ring-1 ring-black/[0.06];
+    }
+
+    /* macOS window frame for screenshots */
+    .window {
+        @apply overflow-hidden rounded-xl bg-white shadow-lift ring-1 ring-black/[0.06];
+    }
+
+    .window-bar {
+        @apply flex h-8 items-center gap-1.5 border-b border-black/[0.06] bg-[#f6f6f6] px-3;
+    }
+
+    .window-dot {
+        @apply size-2.5 rounded-full;
+    }
+
+    /* Horizontal swipe row on phones; becomes a grid from the given breakpoint in markup. */
+    .swipe-row {
+        @apply -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-4 px-4 pb-1 sm:-mx-6 sm:scroll-px-6 sm:px-6;
+        scrollbar-width: none;
+    }
+
+    .swipe-row::-webkit-scrollbar {
+        display: none;
+    }
+
+    .swipe-row > * {
+        @apply shrink-0 snap-start;
+    }
+
+    /* Header */
+    .site-header {
+        @apply sticky top-0 z-50 border-b border-black/[0.08] bg-white shadow-[0_1px_3px_rgb(0_0_0/0.05)] transition-shadow duration-300;
+    }
+
+    .site-header.is-scrolled {
+        @apply shadow-[0_4px_20px_-12px_rgb(0_0_0/0.25)];
+    }
+
+    .nav-bar {
+        @apply flex h-14 items-center justify-between gap-4 lg:h-16;
+    }
+
+    .nav-link {
+        @apply inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-[13px] font-medium whitespace-nowrap text-ink/75 transition-colors duration-200 hover:bg-black/[0.04] hover:text-ink xl:px-3;
+    }
+
+    .nav-link[aria-current='page'] {
+        @apply bg-black/[0.05] text-ink;
+    }
+
+    .dropdown-panel {
+        @apply invisible absolute top-full left-0 z-50 pt-2 opacity-0;
+        transform: translateY(4px);
+        transition:
+            opacity 0.15s ease,
+            transform 0.2s ease,
+            visibility 0s linear 0.15s;
+    }
+
+    [data-dropdown].is-open > .dropdown-panel,
+    [data-dropdown]:has(:focus-visible) > .dropdown-panel {
+        @apply visible opacity-100;
+        transform: none;
+        transition:
+            opacity 0.15s ease,
+            transform 0.2s ease,
+            visibility 0s;
+    }
+
+    @media (hover: hover) {
+        [data-dropdown]:hover > .dropdown-panel {
+            @apply visible opacity-100;
+            transform: none;
+            transition:
+                opacity 0.15s ease,
+                transform 0.2s ease,
+                visibility 0s;
+        }
+    }
+
+    .dropdown-card {
+        @apply rounded-xl bg-white p-2 shadow-menu;
+    }
+
+    [data-dropdown] [data-dropdown-trigger] svg {
+        @apply transition-transform duration-200;
+    }
+
+    [data-dropdown].is-open [data-dropdown-trigger] svg {
+        @apply rotate-180;
+    }
+
+    .menu-item {
+        @apply flex items-center gap-3 rounded-lg px-3 py-2.5 transition-colors duration-150 hover:bg-paper;
+    }
+
+    .breadcrumb {
+        @apply flex flex-wrap items-center gap-1.5 text-[13px] text-mute;
+    }
+
+    .breadcrumb a {
+        @apply transition-colors hover:text-ink;
+    }
+
+    /* Tabs (underline style) */
+    /* Scrolls sideways on narrow phones; the baseline is an inset shadow so the active underline isn't clipped. */
+    .tab-list {
+        @apply flex gap-6 overflow-x-auto shadow-[inset_0_-1px_0_rgb(0_0_0/0.08)];
+        scrollbar-width: none;
+    }
+
+    .tab-list::-webkit-scrollbar {
+        display: none;
+    }
+
+    .tab-item {
+        @apply shrink-0 border-b-2 border-transparent pb-3 text-[15px] font-medium whitespace-nowrap text-mute transition-colors duration-200 hover:text-ink aria-selected:border-accent-500 aria-selected:text-ink aria-[current=page]:border-accent-500 aria-[current=page]:text-ink;
+    }
+
+    /* Forms */
+    .field-label {
+        @apply mb-1.5 block text-[13px] font-medium text-ink;
+    }
+
+    .field-input {
+        @apply block w-full rounded-[10px] border border-black/[0.14] bg-white px-3.5 py-2.5 text-[16px] text-ink transition-[border-color,box-shadow] duration-150 placeholder:text-[#86868b] hover:border-black/[0.22] focus:border-accent-500 focus:ring-4 focus:ring-accent-500/15 focus:outline-none sm:text-[15px];
+    }
+
+    .field-select {
+        @apply appearance-none bg-no-repeat pr-10;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%236e6e73'%3E%3Cpath d='M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.168l3.71-3.938a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06z'/%3E%3C/svg%3E");
+        background-position: right 0.85rem center;
+        background-size: 1.1rem;
+    }
+
+    .field-input[aria-invalid='true'] {
+        @apply border-red-500 focus:border-red-600 focus:ring-red-600/15;
+    }
+
+    .field-error {
+        @apply mt-1.5 text-[13px] text-red-600;
+    }
+
+    .field-hint {
+        @apply mt-1.5 text-[13px] text-mute;
+    }
+
+    .checkbox {
+        @apply size-[18px] shrink-0 cursor-pointer rounded-[5px] accent-accent-500;
+    }
+
+    /* Filter option row: whole row is clickable and highlights when checked. */
+    .facet-option {
+        @apply flex cursor-pointer items-center gap-3 rounded-lg px-2 py-2 text-[15px] text-[#424245] transition-colors hover:bg-black/[0.04] has-[:checked]:font-medium has-[:checked]:text-ink lg:py-1.5 lg:text-[14px];
+    }
+
+    .facet-count {
+        @apply ml-auto text-[12px] text-mute tabular-nums;
+    }
+
+    .chip {
+        @apply inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-lg bg-white px-3 text-[13px] font-medium text-ink ring-1 ring-black/[0.12] transition-colors duration-200 ring-inset hover:ring-black/25 has-[:checked]:bg-ink has-[:checked]:text-white has-[:checked]:ring-ink has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-accent-500;
+    }
+}
+
+/* ---------- Motion: kept subtle, desktop only for scroll reveals ---------- */
+
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+    .js [data-reveal] {
+        opacity: 0;
+        transform: translateY(14px);
+        transition:
+            opacity 0.6s ease,
+            transform 0.7s var(--ease-spring);
+        transition-delay: var(--reveal-delay, 0ms);
+    }
+
+    .js [data-reveal].is-visible {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.hero-dot {
+    height: 6px;
+    width: 6px;
+    border-radius: 3px;
+    background: rgb(255 255 255 / 0.45);
+    transition:
+        width 0.3s ease,
+        background-color 0.3s ease;
+}
+
+[aria-current='true'] > .hero-dot {
+    width: 20px;
+    background: #fff;
+}
+
+/* Hero carousel: a plain cross-fade, no zooming or re-animating text. */
+.hero-slide {
+    opacity: 0;
+    visibility: hidden;
+    transition:
+        opacity 0.8s ease,
+        visibility 0s linear 0.8s;
+}
+
+.hero-slide.is-active {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.8s ease;
+}
+
+/* Slides sharing one grid cell, so the stack is as tall as the tallest slide.
+   Without JavaScript every slide is listed one under another. */
+.fade-stack {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.js .fade-stack > [data-slide] {
+    grid-area: 1 / 1;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+        opacity 0.6s ease,
+        visibility 0s linear 0.6s;
+}
+
+.js .fade-stack > [data-slide].is-active {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.6s ease;
+}
+
+html:not(.js) [data-carousel-controls] {
+    display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .js .fade-stack > [data-slide].is-active [data-slide-copy] > * {
+        animation: fade-up 0.7s var(--ease-spring) both;
+    }
+
+    .js .fade-stack > [data-slide].is-active [data-slide-copy] > :nth-child(2) {
+        animation-delay: 0.12s;
+    }
+
+    .js .fade-stack > [data-slide].is-active [data-slide-copy] > :nth-child(3) {
+        animation-delay: 0.22s;
+    }
+}
+
+@keyframes fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+}
+
+/* Thin Dhaka-weave strip (the pattern of the Nepali topi), used as an accent edge. */
+.dhaka-band {
+    height: 6px;
+    background-color: #b4202e;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12'%3E%3Crect width='24' height='12' fill='%23b4202e'/%3E%3Cpath d='M0 6 6 0 12 6 6 12Z' fill='%231e3a5f'/%3E%3Cpath d='M12 6 18 0 24 6 18 12Z' fill='%23d4ad4f'/%3E%3Cpath d='M3 6 6 3 9 6 6 9Z' fill='%23fff7e6'/%3E%3Cpath d='M15 6 18 3 21 6 18 9Z' fill='%23b4202e'/%3E%3C/svg%3E");
+    background-size: 12px 6px;
+    background-repeat: repeat-x;
+}
+
+/* Gallery: a swipeable strip; site.js loops it and tilts the cards like the inside of a cylinder. */
+.gallery-3d-track {
+    display: flex;
+    gap: 0.875rem;
+    overflow-x: auto;
+    padding: 2.5rem 1rem;
+    scroll-behavior: auto;
+    scrollbar-width: none;
+}
+
+.gallery-3d-track::-webkit-scrollbar {
+    display: none;
+}
+
+/* Cards share a height and take their width from each photo's own shape (set inline), so nothing is cropped. */
+.gallery-3d-card {
+    flex: none;
+    height: 11rem;
+    width: auto;
+    max-width: 80vw;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: 1rem;
+    background: #e8e8ed;
+    box-shadow: 0 14px 30px -14px rgb(0 0 0 / 0.35);
+    will-change: transform;
+}
+
+@media (min-width: 640px) {
+    .gallery-3d-track {
+        gap: 1.25rem;
+        padding-block: 3.5rem;
+    }
+
+    .gallery-3d-card {
+        height: 14rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .gallery-3d-card {
+        height: 16rem;
+    }
+}
+
+/* Tabs: every panel is visible without JavaScript. */
+.js [data-tab-panel]:not(.is-active) {
+    display: none;
+}
+
+html:not(.js) [data-tablist] {
+    display: none;
+}
+
+/* Logo marquee: pauses on hover/focus. */
+.marquee {
+    mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+
+.marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee var(--marquee-duration, 50s) linear infinite;
+}
+
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+    animation-play-state: paused;
+}
+
+@keyframes marquee {
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+/* Native dialog: a bottom sheet on phones, a centred card on larger screens. */
+dialog.sheet {
+    margin: auto auto 0;
+    max-height: 92dvh;
+    width: 100%;
+    max-width: 100%;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    overflow: visible;
+}
+
+@media (min-width: 640px) {
+    dialog.sheet {
+        margin: auto;
+        max-height: calc(100dvh - 2rem);
+        width: min(540px, calc(100vw - 2rem));
+    }
+}
+
+html:not(.js) dialog.sheet {
+    position: static;
+    display: block;
+    margin: 2rem auto;
+    width: min(540px, calc(100vw - 2rem));
+}
+
+html:not(.js) dialog[data-confirm-dialog] {
+    display: none;
+}
+
+dialog.sheet[open] {
+    animation: sheet-in 0.3s var(--ease-spring);
+}
+
+dialog.sheet::backdrop {
+    background: rgb(0 0 0 / 0.4);
+}
+
+@keyframes sheet-in {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+}
+
+/*
+ * Festival greeting (resources/js/festive.js). The wrapper is not positioned, so the backdrop,
+ * the effects canvas and the text stack as three fixed layers above the whole page.
+ */
+.festive[hidden] {
+    display: none;
+}
+
+.festive-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 2147483000;
+    background: radial-gradient(ellipse at center, rgb(6 8 20 / 0.58), rgb(6 8 20 / 0.76));
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
+    opacity: 0;
+    transition: opacity 0.7s ease;
+}
+
+.festive-canvas {
+    position: fixed;
+    inset: 0;
+    z-index: 2147483001;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.festive-stage {
+    position: fixed;
+    inset: 0;
+    z-index: 2147483002;
+    display: grid;
+    place-items: center;
+    overflow-y: auto;
+    padding: max(24px, env(safe-area-inset-top)) 24px max(24px, env(safe-area-inset-bottom));
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.festive-text {
+    width: min(48rem, 100%);
+    text-align: center;
+    color: #fff;
+    opacity: 0;
+    transform: scale(0.94);
+    filter: blur(14px);
+    transition:
+        opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+        transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1),
+        filter 0.9s ease;
+}
+
+.festive.is-open .festive-backdrop {
+    opacity: 1;
+}
+
+.festive.is-open .festive-text {
+    opacity: 1;
+    transform: none;
+    filter: none;
+}
+
+.festive.is-closing .festive-backdrop,
+.festive.is-closing .festive-stage {
+    pointer-events: none;
+}
+
+.festive.is-closing .festive-backdrop {
+    transition-duration: 0.5s;
+}
+
+.festive.is-closing .festive-text {
+    transform: scale(1.03);
+    filter: blur(8px);
+    transition-duration: 0.5s;
+}
+
+.festive-preview-note {
+    display: inline-block;
+    margin-bottom: 1.5rem;
+    border-radius: 9999px;
+    background: rgb(255 255 255 / 0.14);
+    padding: 0.3rem 0.8rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: rgb(255 255 255 / 0.85);
+}
+
+/*
+ * The greeting card. Its illustration (a scene) fills the card or its top half, and the Nepali
+ * title sits in the space the illustration leaves for it (--body-top, --body-bottom). Sizes inside
+ * the card use cqi (1% of the card's width), so the whole card scales as one picture.
+ */
+@font-face {
+    font-family: 'Yatra One';
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    src: url('../fonts/festive/yatra-one-devanagari.woff2') format('woff2');
+    unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+25CC, U+A830-A839, U+A8E0-A8FF;
+}
+
+@font-face {
+    font-family: 'Rozha One';
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    src: url('../fonts/festive/rozha-one-devanagari.woff2') format('woff2');
+    unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+25CC, U+A830-A839, U+A8E0-A8FF;
+}
+
+.festive-card {
+    --nepali: 'Kohinoor Devanagari', 'Nirmala UI', 'Noto Sans Devanagari', Mangal, var(--font-sans);
+    --title-font: 'Rozha One', var(--nepali);
+    --title-1: #ffd166;
+    --title-2: #fff;
+    --title-fit: 172cqi;
+    --flourish: #ffd166;
+    --message-color: rgb(255 255 255 / 0.9);
+    --body-top: 51%;
+    --body-bottom: 5%;
+    position: relative;
+    width: min(28rem, 100%, (100vh - 12rem) * 0.8);
+    width: min(28rem, 100%, (100dvh - 12rem) * 0.8);
+    min-width: min(17rem, 100%);
+    aspect-ratio: 4 / 5;
+    margin: 0 auto;
+    overflow: hidden;
+    border-radius: 1.75rem;
+    background: var(--card-bg, #13284a);
+    box-shadow:
+        0 32px 80px -24px rgb(0 0 0 / 0.7),
+        inset 0 0 0 1px rgb(255 255 255 / 0.14);
+    container-type: inline-size;
+}
+
+.festive-card > .festive-scene {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: hidden;
+}
+
+.festive-card > .festive-scene--full {
+    height: 100%;
+}
+
+/* Half-card scenes fade into the card colour below them. */
+.festive-card > .festive-scene:not(.festive-scene--full) {
+    mask-image: linear-gradient(#000 78%, transparent);
+}
+
+.festive-card-body {
+    position: absolute;
+    inset: var(--body-top) 7% var(--body-bottom);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2.2cqi;
+}
+
+.festive-title {
+    margin: 0;
+    font-family: var(--title-font);
+    font-size: min(15cqi, var(--title-fit) / var(--title-chars));
+    font-weight: 400;
+    line-height: 1.32;
+    color: var(--title-1);
+    text-wrap: balance;
+    opacity: 0;
+    transform: translateY(3cqi) scale(0.96);
+    transition:
+        opacity 0.8s ease 0.35s,
+        transform 1s cubic-bezier(0.2, 0.8, 0.25, 1.15) 0.35s;
+}
+
+.festive.is-open .festive-title {
+    opacity: 1;
+    transform: none;
+}
+
+.festive-title-line {
+    display: block;
+}
+
+.festive-title-line--second {
+    font-size: 1.14em;
+    color: var(--title-2);
+}
+
+.festive-flourish {
+    display: block;
+    width: 56%;
+    height: auto;
+    color: var(--flourish);
+}
+
+.festive-flourish--flip {
+    transform: scaleY(-1);
+}
+
+.festive-message {
+    display: -webkit-box;
+    max-width: 92%;
+    margin: 0;
+    overflow: hidden;
+    font-family: var(--nepali);
+    font-size: 3.7cqi;
+    font-weight: 500;
+    line-height: 1.55;
+    color: var(--message-color);
+    text-wrap: balance;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+}
+
+/* Dashain: red brush lettering in the sky under the ping, the last word white with a red edge. */
+.festive-card--dashain {
+    --card-bg: #ffb13f;
+    --title-font: 'Yatra One', var(--nepali);
+    --title-1: #a3121b;
+    --title-2: #fff;
+    --title-fit: 186cqi;
+    --message-color: #7c1d0f;
+    --body-top: 59%;
+    --body-bottom: 14%;
+}
+
+.festive-card--dashain .festive-title {
+    line-height: 1.2;
+}
+
+.festive-card--dashain .festive-message {
+    font-size: 3.3cqi;
+    -webkit-line-clamp: 2;
+}
+
+.festive-card--dashain .festive-title-line--second {
+    text-shadow:
+        0 0.045em 0 #a3121b,
+        0.045em 0 0 #a3121b,
+        -0.045em 0 0 #a3121b,
+        0 -0.045em 0 #a3121b,
+        0.03em 0.03em 0 #a3121b,
+        -0.03em 0.03em 0 #a3121b,
+        0.03em -0.03em 0 #a3121b,
+        -0.03em -0.03em 0 #a3121b,
+        0 0.12em 0 #7a0c12;
+}
+
+/* Tihar: gold lettering between gold scrollwork, above Laxmi Mata. */
+.festive-card--tihar {
+    --card-bg: #b10d13;
+    --title-fit: 160cqi;
+    --flourish: #ffd166;
+    --message-color: #ffe8b0;
+    --body-top: 6.5%;
+    --body-bottom: 63%;
+}
+
+.festive-card--tihar .festive-title {
+    background: linear-gradient(#fff7cf 10%, #ffd166 48%, #e39b12 85%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0.35cqi 0 #5a0408) drop-shadow(0 1.2cqi 1.2cqi rgb(60 0 0 / 0.45));
+}
+
+.festive-card--tihar .festive-title-line--second {
+    color: transparent;
+}
+
+.festive-card--nepali-new-year {
+    --card-bg: linear-gradient(#0f5a54, #0a3a37 55%, #062624);
+    --title-1: #fcd34d;
+    --flourish: #fcd34d;
+    --message-color: #d9f7f1;
+}
+
+.festive-card--holi {
+    --card-bg: linear-gradient(#2e0c4a, #1a0730 55%, #10041e);
+    --title-font: 'Yatra One', var(--nepali);
+    --title-1: #ffbe0b;
+    --title-2: #ff5fa8;
+    --title-fit: 186cqi;
+    --message-color: #f5e6ff;
+}
+
+.festive-card--teej {
+    --card-bg: linear-gradient(#64101f, #3d0712 55%, #26030a);
+    --title-font: 'Yatra One', var(--nepali);
+    --title-1: #ffd166;
+    --title-2: #ff8fa3;
+    --title-fit: 186cqi;
+    --message-color: #ffe3e8;
+}
+
+.festive-card--christmas-new-year {
+    --card-bg: linear-gradient(#0f4330, #08281c 55%, #04170f);
+    --title-1: #f4d35e;
+    --flourish: #f4d35e;
+    --message-color: #e5f5ec;
+}
+
+.festive-card--celebration {
+    --card-bg: linear-gradient(#183463, #0f1f3d 55%, #0a1426);
+    --message-color: #e6eefc;
+}
+
+.festive-card--dashain .festive-flourish,
+.festive-card--holi .festive-flourish {
+    display: none;
+}
+
+.festive-heading {
+    margin-top: 1rem;
+    font-size: 1rem;
+    font-weight: 500;
+    color: rgb(255 255 255 / 0.85);
+}
+
+.festive-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    margin-top: 1.1rem;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--festive-accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.3em;
+    text-shadow: 0 1px 3px rgb(0 0 0 / 0.6);
+}
+
+.festive-link:hover {
+    text-decoration-thickness: 2px;
+}
+
+.festive-link:focus-visible,
+.festive-hint:focus-visible {
+    border-radius: 6px;
+    outline: 2px solid #fff;
+    outline-offset: 4px;
+}
+
+.festive-hint {
+    display: block;
+    margin: 0.9rem auto 0;
+    border: 0;
+    background: none;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.8125rem;
+    letter-spacing: 0.02em;
+    color: rgb(255 255 255 / 0.72);
+    cursor: pointer;
+    animation: festive-pulse 2.4s ease-in-out 1.8s infinite;
+}
+
+.festive-hint-touch {
+    display: none;
+}
+
+@media (hover: none) {
+    .festive-hint-touch {
+        display: inline;
+    }
+
+    .festive-hint-pointer {
+        display: none;
+    }
+}
+
+@keyframes festive-pulse {
+    50% {
+        opacity: 0.45;
+    }
+}
+
+/*
+ * Festival illustrations (resources/views/components/site/festive/scenes). Each moving part has
+ * one fs-* class; its position is set on a parent <g>, because a CSS transform replaces the
+ * element's own transform attribute. Only the moving parts use transform-box: fill-box, as it
+ * also changes the pivot of every transform="rotate(...)" attribute.
+ */
+.festive-scene :is(.fs-flame, .fs-glow, .fs-sway, .fs-swing, .fs-spin, .fs-spin-slow, .fs-pulse, .fs-float, .fs-wave, .fs-flutter, .fs-twinkle, .fs-bloom, .fs-rise, .fs-burst, .fs-ember, .fs-fly, .fs-snow, .fs-coin, .fs-bokeh) {
+    transform-box: fill-box;
+}
+
+.festive-scene .fs-flame { transform-origin: 50% 100%; animation: fs-flicker 1.7s ease-in-out infinite; }
+.festive-scene .fs-glow { transform-origin: center; animation: fs-glow 2.2s ease-in-out infinite; }
+.festive-scene .fs-sway { transform-origin: 50% 100%; animation: fs-sway 4.5s ease-in-out infinite; }
+.festive-scene .fs-swing { transform-origin: 50% 0; animation: fs-swing 5s ease-in-out infinite; }
+.festive-scene .fs-spin { transform-origin: center; animation: fs-spin 50s linear infinite; }
+.festive-scene .fs-spin-slow { transform-origin: center; animation: fs-spin 120s linear infinite; }
+.festive-scene .fs-pulse { transform-origin: center; animation: fs-pulse 3.2s ease-in-out infinite; }
+.festive-scene .fs-float { transform-origin: 50% 0; animation: fs-float 5s ease-in-out infinite; }
+.festive-scene .fs-wave { transform-origin: 0 30%; animation: fs-wave 2.6s ease-in-out infinite; }
+.festive-scene .fs-flutter { transform-origin: 0 0; animation: fs-flutter 1.8s ease-in-out infinite; }
+.festive-scene .fs-twinkle { transform-origin: center; animation: fs-twinkle 2.4s ease-in-out infinite both; }
+.festive-scene .fs-shine { animation: fs-shine 2.4s ease-in-out infinite both; }
+.festive-scene .fs-bloom { transform-origin: center; animation: fs-bloom 1.6s cubic-bezier(0.2, 0.8, 0.25, 1.15) both; }
+.festive-scene .fs-rise { animation: fs-rise 2.4s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.festive-scene .fs-burst { transform-origin: center; animation: fs-burst 3.4s ease-out infinite both; }
+.festive-scene .fs-draw { stroke-dasharray: 1; animation: fs-draw 2.6s ease-out both; }
+.festive-scene .fs-ember { animation: fs-ember 4s ease-in infinite both; }
+.festive-scene .fs-fly { animation: fs-fly 16s linear infinite both; }
+.festive-scene .fs-snow { animation: fs-snow 7s linear infinite both; }
+
+/* These turn around a fixed point of the drawing rather than their own centre. */
+.festive-scene .fs-hang { transform-box: view-box; transform-origin: 200px 46px; animation: fs-sway 3.2s ease-in-out infinite; }
+.festive-scene .fs-jhula { transform-box: view-box; transform-origin: 326px -10px; animation: fs-jhula 4.4s ease-in-out infinite; }
+.festive-scene .fs-ping { transform-box: view-box; transform-origin: 134px 104px; animation: fs-ping 1.9s ease-in-out infinite alternate both; }
+.festive-scene .fs-coin { animation: fs-coin 2.5s ease-in infinite both; }
+.festive-scene .fs-bokeh { transform-origin: center; animation: fs-bokeh 6s ease-in-out infinite both; }
+
+@keyframes fs-ping { from { transform: rotate(-34deg); } to { transform: rotate(34deg); } }
+@keyframes fs-coin { 0% { opacity: 0; transform: translateY(0) scaleX(1); } 15% { opacity: 1; } 50% { transform: translateY(26px) scaleX(0.3); } 85% { opacity: 1; } 100% { opacity: 0; transform: translateY(52px) scaleX(1); } }
+@keyframes fs-bokeh { 0%, 100% { transform: translateY(0) scale(1); opacity: 0.1; } 50% { transform: translateY(-14px) scale(1.15); opacity: 0.26; } }
+
+@keyframes fs-flicker {
+    0%, 100% { transform: scale(1, 1) skewX(0deg); }
+    20% { transform: scale(0.93, 1.07) skewX(3deg); }
+    45% { transform: scale(1.05, 0.95) skewX(-2deg); }
+    70% { transform: scale(0.96, 1.05) skewX(2deg); }
+}
+
+@keyframes fs-glow { 50% { opacity: 0.7; transform: scale(1.15); } }
+@keyframes fs-sway { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+@keyframes fs-swing { 0%, 100% { transform: rotate(-1.4deg); } 50% { transform: rotate(1.4deg); } }
+@keyframes fs-jhula { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+@keyframes fs-spin { to { transform: rotate(360deg); } }
+@keyframes fs-pulse { 50% { opacity: 0.75; transform: scale(1.06); } }
+@keyframes fs-float { 0%, 100% { transform: translate(0, 0) rotate(-5deg); } 50% { transform: translate(6px, -10px) rotate(5deg); } }
+@keyframes fs-wave { 0%, 100% { transform: skewY(0deg) scaleX(1); } 50% { transform: skewY(9deg) scaleX(0.9); } }
+@keyframes fs-flutter { 0%, 100% { transform: skewY(-6deg); } 50% { transform: skewY(7deg); } }
+@keyframes fs-twinkle { 0%, 100% { opacity: 0.25; transform: scale(0.6); } 50% { opacity: 1; transform: scale(1.1); } }
+@keyframes fs-shine { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+@keyframes fs-bloom { from { opacity: 0; transform: scale(0.15) rotate(-25deg); } }
+@keyframes fs-rise { from { opacity: 0; transform: translateY(70px); } }
+@keyframes fs-burst { 0% { opacity: 0; transform: scale(0.2); } 15% { opacity: 0.95; } 60% { opacity: 0.6; } 100% { opacity: 0; transform: scale(1.5); } }
+@keyframes fs-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes fs-ember { 0% { opacity: 0; transform: translateY(0); } 20% { opacity: 1; } 100% { opacity: 0; transform: translateY(-90px); } }
+@keyframes fs-fly { from { transform: translate(-60px, 0); } to { transform: translate(460px, -30px); } }
+@keyframes fs-snow { 0% { opacity: 0; transform: translateY(-20px); } 15% { opacity: 1; } 100% { opacity: 0; transform: translateY(250px); } }
+
+@media (prefers-reduced-motion: reduce) {
+    .festive-scene * {
+        animation: none !important;
+    }
+}
+
+/* Mobile navigation */
+[data-menu]:not([hidden]) {
+    animation: menu-in 0.2s ease;
+}
+
+@keyframes menu-in {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+}
+
+/* Product filters open as a bottom sheet on phones (toggled by the #filters-toggle checkbox). */
+@media (max-width: 1023px) {
+    .filter-sheet {
+        position: fixed;
+        inset-inline: 0;
+        bottom: 0;
+        z-index: 60;
+        display: flex;
+        flex-direction: column;
+        max-height: 85dvh;
+        border-radius: 16px 16px 0 0;
+        background: #fff;
+        box-shadow: var(--shadow-menu);
+        translate: 0 100%;
+        visibility: hidden;
+        transition:
+            translate 0.3s ease,
+            visibility 0s linear 0.3s;
+    }
+
+    .filter-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 55;
+        background: rgb(0 0 0 / 0.4);
+        opacity: 0;
+        visibility: hidden;
+        transition:
+            opacity 0.3s ease,
+            visibility 0s linear 0.3s;
+    }
+
+    #filters-toggle:checked ~ * .filter-sheet,
+    #filters-toggle:checked ~ .filter-backdrop {
+        translate: 0 0;
+        opacity: 1;
+        visibility: visible;
+        transition:
+            translate 0.3s ease,
+            opacity 0.3s ease;
+    }
+
+    html:has(#filters-toggle:checked) {
+        overflow: hidden;
+    }
+}
+
+@media (min-width: 1024px) {
+    .filter-backdrop {
+        display: none;
+    }
+}
+
+/* Product pages pin the price and order buttons to the bottom of the screen on phones. */
+@media (max-width: 1023px) {
+    body:has(.buy-bar) {
+        padding-bottom: calc(68px + env(safe-area-inset-bottom));
+    }
+}
+
+/* FAQ accordion */
+.faq summary {
+    list-style: none;
+}
+
+.faq summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq[open] .faq-icon {
+    rotate: 45deg;
+}
+
+.no-scrollbar {
+    scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        transition-delay: 0ms !important;
+    }
+
+    .marquee-track {
+        animation: none !important;
+    }
+}

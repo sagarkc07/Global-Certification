@@ -12,31 +12,9 @@ class RoleAccessTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_new_registrations_are_customers(): void
+    public function test_new_users_default_to_the_customer_role(): void
     {
-        $this->post(route('register.store'), [
-            'name' => 'Jane Doe',
-            'email' => 'jane@example.com',
-            'password' => 'password',
-            'password_confirmation' => 'password',
-        ])->assertSessionHasNoErrors();
-
-        $user = User::query()->where('email', 'jane@example.com')->firstOrFail();
-
-        $this->assertSame(UserRole::Customer, $user->role);
-    }
-
-    public function test_registration_cannot_grant_admin_role(): void
-    {
-        $this->post(route('register.store'), [
-            'name' => 'Sneaky User',
-            'email' => 'sneaky@example.com',
-            'password' => 'password',
-            'password_confirmation' => 'password',
-            'role' => 'admin',
-        ]);
-
-        $user = User::query()->where('email', 'sneaky@example.com')->firstOrFail();
+        $user = User::factory()->create();
 
         $this->assertSame(UserRole::Customer, $user->role);
         $this->assertFalse($user->isAdmin());

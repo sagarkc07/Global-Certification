@@ -5,10 +5,15 @@ namespace App\Filament\Resources\Users\Pages;
 use App\Enums\UserRole;
 use App\Filament\Resources\Users\UserResource;
 use App\Models\User;
+use Filament\Actions\Action;
 use Filament\Actions\DeleteAction;
+use Filament\Notifications\Notification;
 use Filament\Resources\Pages\EditRecord;
+use Filament\Support\Icons\Heroicon;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Password;
+use Illuminate\Validation\ValidationException;
 
 class EditUser extends EditRecord
 {
@@ -17,8 +22,33 @@ class EditUser extends EditRecord
     protected function getHeaderActions(): array
     {
         return [
+            Action::make('sendPasswordReset')
+                ->label(__('Send password reset email'))
+                ->icon(Heroicon::OutlinedEnvelope)
+                ->color('gray')
+                ->requiresConfirmation()
+                ->modalDescription(fn (User $record): string => __('A link to choose a new password will be emailed to :email. It expires after :minutes minutes.', [
+                    'email' => $record->email,
+                    'minutes' => config('auth.passwords.users.expire'),
+                ]))
+                ->action(fn (User $record) => $this->sendPasswordReset($record)),
             DeleteAction::make(),
         ];
+    }
+
+    private function sendPasswordReset(User $record): void
+    {
+        try {
+            $status = Password::broker()->sendResetLink(['email' => $record->email]);
+        } catch (ValidationException $e) {
+            Notification::make()->danger()->title($e->getMessage())->send();
+
+            return;
+        }
+
+        $status === Password::RESET_LINK_SENT
+            ? Notification::make()->success()->title(__('Reset link sent to :email', ['email' => $record->email]))->send()
+            : Notification::make()->warning()->title(__((string) $status))->send();
     }
 
     /**

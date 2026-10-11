@@ -41,6 +41,8 @@ rsync -a \
     --exclude='/node_modules/' \
     --exclude='/vendor/' \
     --exclude='/tests/' \
+    --exclude='/Photos/' \
+    --exclude='.DS_Store' \
     --exclude='.env' \
     --exclude='.env.backup' \
     --exclude='.phpunit.cache/' \

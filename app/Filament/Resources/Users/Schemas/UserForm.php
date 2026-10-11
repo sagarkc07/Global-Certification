@@ -19,6 +19,14 @@ class UserForm
                 TextInput::make('name')
                     ->required()
                     ->maxLength(255),
+                TextInput::make('username')
+                    ->required()
+                    ->maxLength(50)
+                    ->regex(User::USERNAME_PATTERN)
+                    ->validationMessages(['regex' => __('Use only letters, numbers, dots, dashes and underscores.')])
+                    ->unique(ignoreRecord: true)
+                    ->autocomplete('off')
+                    ->helperText(__('Used to sign in. Staff can also sign in with their email.')),
                 TextInput::make('email')
                     ->email()
                     ->required()
@@ -35,6 +43,7 @@ class UserForm
                 TextInput::make('password')
                     ->password()
                     ->revealable()
+                    ->autocomplete('new-password')
                     ->rule(Password::defaults())
                     ->required(fn (string $operation): bool => $operation === 'create')
                     ->dehydrated(fn (?string $state): bool => filled($state))

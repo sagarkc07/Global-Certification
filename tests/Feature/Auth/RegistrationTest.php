@@ -2,40 +2,38 @@
 
 namespace Tests\Feature\Auth;
 
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Route;
 use Laravel\Fortify\Features;
 use Tests\TestCase;
 
+/**
+ * Customers never need an account, so the website offers no public sign-up.
+ */
 class RegistrationTest extends TestCase
 {
     use RefreshDatabase;
 
-    protected function setUp(): void
+    public function test_registration_is_turned_off(): void
     {
-        parent::setUp();
-
-        $this->skipUnlessFortifyHas(Features::registration());
+        $this->assertFalse(Features::enabled(Features::registration()));
+        $this->assertFalse(Route::has('register'));
+        $this->assertFalse(Route::has('register.store'));
     }
 
-    public function test_registration_screen_can_be_rendered(): void
+    public function test_nobody_can_sign_up_through_the_old_register_address(): void
     {
-        $response = $this->get(route('register'));
+        $this->get('/register')->assertNotFound();
 
-        $response->assertOk();
-    }
-
-    public function test_new_users_can_register(): void
-    {
-        $response = $this->post(route('register.store'), [
-            'name' => 'John Doe',
-            'email' => 'test@example.com',
+        $this->post('/register', [
+            'name' => 'Jane Doe',
+            'email' => 'jane@example.com',
             'password' => 'password',
             'password_confirmation' => 'password',
         ]);
 
-        $response->assertSessionHasNoErrors()
-            ->assertRedirect(route('dashboard', absolute: false));
-
-        $this->assertAuthenticated();
+        $this->assertSame(0, User::query()->count());
+        $this->assertGuest();
     }
 }

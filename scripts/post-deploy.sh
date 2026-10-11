@@ -22,6 +22,12 @@ grep -q '^APP_KEY=base64:' .env || fail "APP_KEY is empty in .env. Generate one 
 grep -q '^APP_ENV=production' .env || fail "APP_ENV must be production."
 grep -q '^APP_DEBUG=false' .env || fail "APP_DEBUG must be false in production."
 
+# Phone notifications are optional: warn, don't stop the deploy.
+$PHP_BIN -r 'exit(extension_loaded("openssl") && extension_loaded("curl") ? 0 : 1);' \
+    || printf 'WARNING: enable the openssl and curl PHP extensions (Select PHP Version > Extensions) for phone notifications.\n'
+grep -q '^VAPID_PUBLIC_KEY=.\+' .env \
+    || printf 'NOTE: phone notifications are off. Turn them on once with: php artisan push:keys --write\n'
+
 step "Ensuring writable storage directories exist"
 mkdir -p storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs bootstrap/cache
 chmod -R ug+rwX storage bootstrap/cache

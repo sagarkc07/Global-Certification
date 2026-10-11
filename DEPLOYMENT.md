@@ -37,6 +37,8 @@ Folder layout on the server:
    ```
    cd ~/global-certification && php artisan schedule:run >> /dev/null 2>&1
    ```
+   Among other things, this deletes website-visit records older than 400 days each night
+   (`config/site.php` → `visits_retention_days`).
 
 ## 2. First deployment
 
@@ -58,10 +60,35 @@ On the server:
    ```bash
    cd ~/global-certification
    bash scripts/post-deploy.sh      # checks PHP/.env, migrates, caches, goes live
-   php artisan app:create-admin     # creates your first admin account
+   php artisan app:create-admin --username=admin   # asks for email, name and password
+   php artisan db:seed --class=SiteContentSeeder --force   # starter ISO standards, products, clients…
    ```
-4. Open `https://your-domain.com/up` (should say *Application up*), then log in at `/login`.
-   Admins are taken to `/admin`, customers to `/dashboard`.
+   Type the password at the hidden prompt: it is never shown, never put in a file and is
+   stored only as a bcrypt hash. Never pass a password on the command line or put it in a seeder.
+   After the first sign-in, turn on two-factor authentication: avatar menu (top right) →
+   *Account settings* → *Security*.
+   The content seeder is safe to re-run: it updates the starter rows by name/slug and never
+   duplicates them or touches form submissions. Skip it if you prefer to enter everything yourself.
+   It also schedules sample festival greetings (Dashain, Tihar, Christmas and New Year, Holi,
+   Nepali New Year, Teej). Staff should check their dates: see `docs/festival-greetings.md`.
+4. Open `https://your-domain.com/up` (should say *Application up*), then sign in at `/admin/login`
+   with your username or email (opening `/admin` while signed out goes there too). Only staff have accounts: customers request
+   quotations without signing up, and there is no public registration. Add more staff accounts
+   from the admin panel's Users page or with `php artisan app:create-admin`.
+5. Submit the contact form once and check that the email arrives at `SITE_NOTIFICATION_EMAIL`.
+   Every submission is also stored in the database, so nothing is lost if email fails.
+6. **Phone notifications** (admins get a notification on their iPhone/Android for every new request):
+   ```bash
+   cd ~/global-certification
+   php artisan push:keys --write    # once; never again, or every phone has to be set up again
+   ```
+   Set `VAPID_SUBJECT` in `.env` to a real address, e.g. `"mailto:info@your-domain.com"`
+   (Apple rejects `example.com`), then run `php artisan optimize`. They need the `openssl` and `curl`
+   PHP extensions (step 1). On each phone: open `https://your-domain.com/admin` in Safari →
+   Share → *Add to Home Screen* → open **GC Admin** from the Home Screen → menu → *Phone notifications*
+   → *Turn on notifications* → *Allow* → *Send a test notification*. Needs iOS 16.4 or newer.
+   Notifications set up on a test address (e.g. a temporary tunnel) don't carry over: set the phone up
+   again on the real domain.
 
 ## 3. Updating the live site
 
@@ -95,5 +122,8 @@ cd global-certification && php artisan optimize && php artisan up
 | "Vite manifest not found" | The zip wasn't built with `composer deploy:package`; rebuild and re-upload. |
 | Stuck on "Be right back" page | A deploy step failed; fix the error shown, re-run `bash scripts/post-deploy.sh`. |
 | Changed `.env` but nothing happened | Run `php artisan optimize` (config is cached). |
-| Emails not arriving | Check the `MAIL_*` values against cPanel → *Email Accounts → Connect Devices*. |
+| Emails not arriving | Check the `MAIL_*` values against cPanel → *Email Accounts → Connect Devices*, and `SITE_NOTIFICATION_EMAIL`. Failures are logged in `storage/logs`. |
+| Visitor sees "Too Many Requests" on a form | Rate limit: 5 submissions per minute / 30 per day per IP address. Wait a minute. |
+| Edited site text doesn't change | Run `php artisan cache:clear` (site settings are cached). |
 | Mixed-content / insecure warnings | `APP_URL` must start with `https://`. |
+| No phone notifications | Admin → *Phone notifications* must show "This device gets a notification…"; tap *Send a test notification*. If the page says "Not set up on the server yet", run step 6 of the first deployment. On iPhone it only works in the **GC Admin** Home Screen app, with Settings → Notifications → GC Admin allowed. Delivery problems are logged in `storage/logs`. |

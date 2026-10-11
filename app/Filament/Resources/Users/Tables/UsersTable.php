@@ -4,6 +4,7 @@ namespace App\Filament\Resources\Users\Tables;
 
 use App\Enums\UserRole;
 use Filament\Actions\BulkActionGroup;
+use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Tables\Columns\IconColumn;
@@ -20,23 +21,31 @@ class UsersTable
             ->columns([
                 TextColumn::make('name')
                     ->searchable()
-                    ->sortable(),
+                    ->sortable()
+                    ->wrap(),
+                TextColumn::make('username')
+                    ->searchable()
+                    ->placeholder('—')
+                    ->visibleFrom('md'),
                 TextColumn::make('email')
                     ->searchable()
                     ->sortable()
-                    ->copyable(),
+                    ->copyable()
+                    ->visibleFrom('md'),
                 TextColumn::make('role')
                     ->badge()
                     ->sortable(),
                 IconColumn::make('email_verified_at')
                     ->label(__('Verified'))
                     ->boolean()
-                    ->getStateUsing(fn ($record): bool => $record->email_verified_at !== null),
+                    ->getStateUsing(fn ($record): bool => $record->email_verified_at !== null)
+                    ->visibleFrom('md'),
                 TextColumn::make('created_at')
                     ->label(__('Joined'))
                     ->dateTime()
                     ->sortable()
-                    ->toggleable(),
+                    ->toggleable()
+                    ->visibleFrom('md'),
             ])
             ->filters([
                 SelectFilter::make('role')
@@ -44,6 +53,7 @@ class UsersTable
             ])
             ->recordActions([
                 EditAction::make(),
+                DeleteAction::make(),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
