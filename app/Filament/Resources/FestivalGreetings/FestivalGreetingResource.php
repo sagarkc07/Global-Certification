@@ -3,11 +3,11 @@
 namespace App\Filament\Resources\FestivalGreetings;
 
 use App\Enums\FestivalTheme;
+use App\Models\FestivalGreeting;
 use App\Filament\Resources\FestivalGreetings\Pages\CreateFestivalGreeting;
 use App\Filament\Resources\FestivalGreetings\Pages\EditFestivalGreeting;
 use App\Filament\Resources\FestivalGreetings\Pages\ListFestivalGreetings;
 use App\Filament\Support\WebsiteFields;
-use App\Models\FestivalGreeting;
 use BackedEnum;
 use Carbon\CarbonImmutable;
 use Carbon\CarbonInterface;
@@ -66,16 +66,30 @@ class FestivalGreetingResource extends Resource
                     ->columnSpan(['lg' => 2])
                     ->schema([
                         Section::make('Festival')
-                            ->description('Picking a theme fills in suggested wording, which you can change.')
+                            ->description('A celebration card plays the animation. A photo shows only the picture you upload.')
                             ->schema([
                                 TextInput::make('name')
                                     ->label('Name (only staff see this)')
                                     ->required()
                                     ->maxLength(100)
                                     ->placeholder('Dashain 2083'),
+                                Select::make('display')
+                                    ->label('Popup')
+                                    ->required()
+                                    ->native(false)
+                                    ->default('card')
+                                    ->live()
+                                    ->options([
+                                        'card' => 'Celebration card',
+                                        'image' => 'Photo',
+                                    ]),
+                                WebsiteFields::image('image_path', 'festival-greetings', 'Photo', 'Shown on its own, with no animation. Visitors close it with the cross or by tapping anywhere.')
+                                    ->visible(fn (Get $get): bool => $get('display') === 'image')
+                                    ->required(fn (Get $get): bool => $get('display') === 'image'),
                                 Select::make('theme')
                                     ->label('Card design')
-                                    ->required()
+                                    ->required(fn (Get $get): bool => $get('display') !== 'image')
+                                    ->visible(fn (Get $get): bool => $get('display') !== 'image')
                                     ->native(false)
                                     ->allowHtml()
                                     ->options(collect(FestivalTheme::cases())->mapWithKeys(fn (FestivalTheme $theme): array => [
@@ -86,10 +100,11 @@ class FestivalGreetingResource extends Resource
                             ]),
                         Section::make('Greeting')
                             ->description('Shown on an illustrated festival card in the middle of the screen.')
+                            ->visible(fn (Get $get): bool => $get('display') !== 'image')
                             ->schema([
                                 TextInput::make('greeting_ne')
                                     ->label('Nepali greeting (card title)')
-                                    ->required()
+                                    ->required(fn (Get $get): bool => $get('display') !== 'image')
                                     ->maxLength(120)
                                     ->placeholder('बडा दशैं २०८३ को शुभकामना')
                                     ->helperText('With three or more words, the last word goes on its own line in a second colour.')
@@ -107,11 +122,12 @@ class FestivalGreetingResource extends Resource
                             ]),
                         Section::make('Text link')
                             ->description('A plain text link under the message.')
+                            ->visible(fn (Get $get): bool => $get('display') !== 'image')
                             ->columns(2)
                             ->schema([
                                 TextInput::make('link_label')
                                     ->label('Link text')
-                                    ->required()
+                                    ->required(fn (Get $get): bool => $get('display') !== 'image')
                                     ->maxLength(60)
                                     ->default('Request ISO certification'),
                                 WebsiteFields::link('link_url', 'Link address')
@@ -143,11 +159,11 @@ class FestivalGreetingResource extends Resource
                     ->searchable()
                     ->weight('medium')
                     ->wrap()
-                    ->description(fn (FestivalGreeting $record): string => $record->greeting_ne),
+                    ->description(fn (FestivalGreeting $record): string => $record->isPhoto() ? 'Photo' : $record->greeting_ne),
                 TextColumn::make('theme')
                     ->label('Theme')
                     ->html()
-                    ->formatStateUsing(fn (FestivalTheme $state): string => self::swatches($state))
+                    ->formatStateUsing(fn (FestivalTheme $state, FestivalGreeting $record): string => $record->isPhoto() ? 'Photo' : self::swatches($state))
                     ->visibleFrom('md'),
                 TextColumn::make('state')
                     ->label('Status')
@@ -211,6 +227,31 @@ class FestivalGreetingResource extends Resource
             ->join('');
 
         return '<span style="display:inline-flex;align-items:center;gap:0;padding-left:3px;margin-right:8px;vertical-align:middle">'.$dots.'</span>';
+    }
+
+    /**
+     * @param  array<string, mixed>  $data
+     * @return array<string, mixed>
+     */
+    public static function normalize(array $data): array
+    {
+        if (($data['display'] ?? 'card') === 'image') {
+            $data['theme'] = is_string($data['theme'] ?? null) && $data['theme'] !== ''
+                ? $data['theme']
+                : FestivalTheme::Celebration->value;
+            $data['greeting_ne'] = '';
+            $data['heading'] = null;
+            $data['message'] = null;
+            $data['link_label'] = '';
+            $data['link_url'] = null;
+
+            return $data;
+        }
+
+        $data['display'] = 'card';
+        $data['image_path'] = null;
+
+        return $data;
     }
 
     private static function fillSuggestedText(Get $get, Set $set, ?string $state, ?string $old): void

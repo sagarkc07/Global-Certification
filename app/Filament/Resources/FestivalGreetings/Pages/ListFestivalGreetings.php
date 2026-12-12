@@ -12,7 +12,7 @@ class ListFestivalGreetings extends ListRecords
 
     public function getSubheading(): string
     {
-        return 'A full-screen greeting with confetti and fireworks, shown once per visit while a festival is on.';
+        return 'A celebration card with confetti, or a photo you upload. Shown once per visit while a festival is on.';
     }
 
     protected function getHeaderActions(): array

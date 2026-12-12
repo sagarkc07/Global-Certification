@@ -10,11 +10,14 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Storage;
 
 /**
  * @property int $id
  * @property string $name
  * @property FestivalTheme $theme
+ * @property string $display
+ * @property string|null $image_path
  * @property string $greeting_ne
  * @property string|null $heading
  * @property string|null $message
@@ -27,7 +30,7 @@ use Illuminate\Database\Eloquent\Model;
  * @property CarbonImmutable|null $updated_at
  */
 #[Fillable([
-    'name', 'theme', 'greeting_ne', 'heading', 'message', 'link_label', 'link_url', 'starts_at', 'ends_at', 'is_active',
+    'name', 'theme', 'display', 'image_path', 'greeting_ne', 'heading', 'message', 'link_label', 'link_url', 'starts_at', 'ends_at', 'is_active',
 ])]
 class FestivalGreeting extends Model
 {
@@ -88,6 +91,20 @@ class FestivalGreeting extends Model
         $last = array_pop($words);
 
         return [implode(' ', $words), $last];
+    }
+
+    public function isPhoto(): bool
+    {
+        return $this->display === 'image';
+    }
+
+    public function imageUrl(): ?string
+    {
+        if (! is_string($this->image_path) || $this->image_path === '' || ! Storage::disk('public')->exists($this->image_path)) {
+            return null;
+        }
+
+        return Storage::disk('public')->url($this->image_path);
     }
 
     public function linkUrl(): string

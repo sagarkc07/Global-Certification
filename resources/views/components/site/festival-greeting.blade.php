@@ -1,4 +1,29 @@
-@if ($greeting)
+@if ($greeting && $greeting->isPhoto() && ($photo = $greeting->imageUrl()))
+    <div
+        class="festive"
+        data-festive="{{ $greeting->sessionKey() }}"
+        data-festive-image
+        @if ($isPreview) data-festive-preview @endif
+        hidden
+    >
+        <div class="festive-backdrop"></div>
+        <div class="festive-stage" role="dialog" aria-modal="true" aria-label="{{ __('Festival greeting') }}">
+            <div class="festive-text festive-photo-wrap">
+                @if ($isPreview)
+                    <p class="festive-preview-note">{{ __('Preview: only staff see this link') }}</p>
+                @endif
+                <img src="{{ $photo }}" alt="{{ __('Festival greeting') }}" class="festive-photo" width="1200" height="1600">
+                <button type="button" class="festive-close" data-festive-close aria-label="{{ __('Close') }}">
+                    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                </button>
+                <p class="festive-hint festive-hint--photo">
+                    <span class="festive-hint-pointer">{{ __('Click anywhere or press Esc to continue') }}</span>
+                    <span class="festive-hint-touch">{{ __('Tap anywhere to continue') }}</span>
+                </p>
+            </div>
+        </div>
+    </div>
+@elseif ($greeting && ! $greeting->isPhoto())
     @php
         $theme = $greeting->theme;
         [$titleFirst, $titleSecond] = $greeting->titleLines();

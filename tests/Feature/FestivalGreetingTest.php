@@ -14,6 +14,7 @@ use Database\Seeders\SiteContentSeeder;
 use Filament\Actions\ReplicateAction;
 use Filament\Actions\Testing\TestAction;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Livewire;
 use Tests\TestCase;
@@ -267,6 +268,70 @@ class FestivalGreetingTest extends TestCase
         $this->actingAs(User::factory()->create());
 
         $this->get('/admin/festival-greetings')->assertForbidden();
+    }
+
+    public function test_a_photo_popup_shows_only_the_uploaded_picture_and_a_close_button(): void
+    {
+        Storage::fake('public');
+        $path = UploadedFile::fake()->image('dashain.jpg', 800, 1000)->store('festival-greetings', 'public');
+        $greeting = FestivalGreeting::factory()->create([
+            'name' => 'Dashain poster',
+            'display' => 'image',
+            'image_path' => $path,
+            'greeting_ne' => '',
+            'link_label' => '',
+        ]);
+
+        $this->get(route('home'))
+            ->assertOk()
+            ->assertSee('data-festive-image', false)
+            ->assertSee('class="festive-photo"', false)
+            ->assertSee('aria-label="Close"', false)
+            ->assertSee('Tap anywhere to continue')
+            ->assertSee(Storage::disk('public')->url($path), false)
+            ->assertDontSee('festive-card', false)
+            ->assertDontSee('data-festive-colors', false);
+
+        $greeting->update(['image_path' => 'festival-greetings/missing.jpg']);
+
+        $this->get(route('home'))->assertOk()->assertDontSee('data-festive', false);
+    }
+
+    public function test_admin_can_add_a_photo_popup_from_a_file_on_their_computer(): void
+    {
+        Storage::fake('public');
+        $this->actingAs(User::factory()->admin()->create());
+
+        Livewire::test(CreateFestivalGreeting::class)
+            ->fillForm([
+                'name' => 'Tihar poster',
+                'display' => 'image',
+                'greeting_ne' => '',
+                'theme' => null,
+                'starts_at' => '2026-11-05 06:00:00',
+                'ends_at' => '2026-11-12 00:00:00',
+            ])
+            ->call('create')
+            ->assertHasFormErrors(['image_path' => 'required'])
+            ->assertHasNoFormErrors(['greeting_ne', 'theme', 'link_label']);
+
+        Livewire::test(CreateFestivalGreeting::class)
+            ->fillForm([
+                'name' => 'Tihar poster',
+                'display' => 'image',
+                'image_path' => UploadedFile::fake()->image('tihar.jpg', 900, 1200),
+                'starts_at' => '2026-11-05 06:00:00',
+                'ends_at' => '2026-11-12 00:00:00',
+                'is_active' => true,
+            ])
+            ->call('create')
+            ->assertHasNoFormErrors();
+
+        $greeting = FestivalGreeting::query()->where('name', 'Tihar poster')->firstOrFail();
+        $this->assertTrue($greeting->isPhoto());
+        $this->assertNotNull($greeting->imageUrl());
+        $this->assertSame('', $greeting->greeting_ne);
+        Storage::disk('public')->assertExists($greeting->image_path);
     }
 
     public function test_seeder_prepares_greetings_for_the_main_festivals_once(): void

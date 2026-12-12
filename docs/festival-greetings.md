@@ -10,13 +10,16 @@ Everything is managed in the admin panel under **Website content → Festival gr
 
 1. Click **New festival greeting**.
 2. **Name**: for staff only, e.g. `Dashain 2084`.
-3. **Colour theme**: pick the festival. This fills in suggested Nepali and English wording,
-   which you can change. Themes: Dashain, Tihar, Nepali New Year, Holi, Teej,
-   Christmas and New Year, and "Any other occasion" for everything else.
-4. **Greeting**: check the Nepali greeting, the English heading and the short message
-   (one or two sentences).
-5. **Text link**: the link under the message. Leave the address empty to send visitors to the
-   ISO certification request page, or enter a page on this site such as `/products`.
+3. **Popup**: choose **Celebration card** for the animated greeting, or **Photo** to show
+   only a picture.
+4. **Celebration card**: pick the colour theme. This fills in suggested Nepali and English
+   wording, which you can change. Themes: Dashain, Tihar, Nepali New Year, Holi, Teej,
+   Christmas and New Year, and "Any other occasion" for everything else. Then check the
+   greeting, the short line and the text link. Leave the link address empty to send visitors
+   to the ISO certification request page.
+5. **Photo**: choose the picture from your computer (JPG, PNG or WebP, up to 4 MB).
+   Visitors see that picture only, with no animation. They close it with the cross, by
+   tapping anywhere, or with Esc. It stays on screen until they close it.
 6. **Schedule**: set **Start showing** and **Stop showing** in Nepal time. The greeting turns
    on and off by itself. Keep **Switched on** ticked.
 7. Click **Create**, then **Preview** (top right) to see it exactly as visitors will.

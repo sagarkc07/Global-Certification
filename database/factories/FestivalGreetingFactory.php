@@ -19,6 +19,8 @@ class FestivalGreetingFactory extends Factory
         return [
             'name' => 'Dashain '.fake()->unique()->numberBetween(2080, 2999),
             'theme' => FestivalTheme::Dashain,
+            'display' => 'card',
+            'image_path' => null,
             ...FestivalTheme::Dashain->suggestedText(now()),
             'link_label' => 'Request ISO certification',
             'link_url' => null,

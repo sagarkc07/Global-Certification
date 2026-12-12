@@ -79,10 +79,13 @@ export default function festive(root) {
         requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('is-open')));
         hint?.focus({ preventScroll: true });
         document.addEventListener('keydown', onKey, true);
-        autoClose = setTimeout(close, SHOW_FOR);
 
-        if (!reduceMotion) {
-            startEffects(root, colors, root.dataset.festiveParticles || 'confetti');
+        if (!root.hasAttribute('data-festive-image')) {
+            autoClose = setTimeout(close, SHOW_FOR);
+
+            if (!reduceMotion) {
+                startEffects(root, colors, root.dataset.festiveParticles || 'confetti');
+            }
         }
     }
 
